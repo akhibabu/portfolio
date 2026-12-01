@@ -48,7 +48,7 @@ main {
 .map-world {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: auto;
   overflow: hidden;
   pointer-events: none;
   background: #e7d8b5;
