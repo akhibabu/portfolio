@@ -95,7 +95,7 @@ function MapArtwork({
         <path d="M-20 500 C160 470 180 610 330 600 S500 460 620 560 770 700 1020 620" fill="none" stroke="#d4e0ce" strokeWidth="5" opacity=".9" />
         <path d="M1020 1120 C850 1080 790 1180 690 1150 S500 1030 390 1120 200 1290 -20 1200" fill="none" stroke="#789b9a" strokeWidth="26" opacity=".72" />
         <path d="M1020 1120 C850 1080 790 1180 690 1150 S500 1030 390 1120 200 1290 -20 1200" fill="none" stroke="#d4e0ce" strokeWidth="5" />
-        <path d="M150 0 C220 230 460 270 520 470 S700 760 570 940 360 1170 500 1370 730 1570 650 1900" fill="none" stroke="#a47742" strokeWidth="5" strokeDasharray="13 15" opacity=".8" />
+        <path d="M780 323 C630 380 330 570 140 646 S570 880 870 1026 S440 1240 140 1387 S600 1550 860 1672" fill="none" stroke="#a47742" strokeWidth="5" strokeDasharray="13 15" opacity=".8" />
 
         <g fill="#79694d" fontFamily="Georgia,serif" fontSize="25" letterSpacing="5" opacity=".7">
           <text x="500" y="95" textAnchor="middle">THE NORTHERN REACH</text>
