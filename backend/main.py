@@ -40,7 +40,7 @@ MILESTONES = [
               year="2026", x=74, y=73, scale=1.8),
     Milestone(id="unknown", number="05", title="Uncharted Territory", category="Still exploring",
               description="The next landmark has not been drawn yet. New work will extend the map as the journey continues.",
-              year="Future", x=43, y=91, scale=2.1),
+              year="Future", x=86, y=88, scale=1.35),
 ]
 
 
