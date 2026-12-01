@@ -48,7 +48,7 @@ main {
 .map-world {
   position: absolute;
   inset: 0;
-  z-index: auto;
+  z-index: 0;
   overflow: hidden;
   pointer-events: none;
   background: #e7d8b5;
@@ -81,7 +81,7 @@ main {
 
 .map-markers {
   position: absolute;
-  z-index: 3;
+  z-index: 1;
   inset: 0;
   pointer-events: none;
 }
@@ -349,7 +349,7 @@ a:focus-visible {
 }
 
 .section-heading {
-  width: min(680px, 100%);
+  width: min(900px, 100%);
   margin: 0 auto 80px;
   padding: 24px 28px 30px;
   border-top: 1px solid var(--line);
@@ -365,11 +365,13 @@ footer h2 {
   margin: 15px 0 10px;
   color: #373126;
   font-family: var(--serif);
-  font-size: clamp(34px, 4.8vw, 58px);
+  font-size: clamp(34px, 4.2vw, 54px);
   font-weight: 600;
   letter-spacing: -.035em;
   line-height: 1.12;
 }
+
+.section-heading h2 { white-space: nowrap; }
 
 .section-heading > p:last-child {
   margin: 0;
@@ -569,7 +571,7 @@ footer small {
     margin-bottom: 54px;
     padding: 22px 14px 24px;
   }
-  .section-heading h2 { font-size: 34px; }
+  .section-heading h2 { font-size: 32px; white-space: normal; }
   .section-heading > p:last-child { font-size: 12px; }
 
   .milestone-list { gap: 22px; }
