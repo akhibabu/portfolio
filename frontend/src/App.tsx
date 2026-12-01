@@ -13,10 +13,10 @@ type Milestone = {
 };
 
 const fallbackMilestones: Milestone[] = [
-  { id: 'beginning', number: '01', title: 'The Beginning', category: 'First steps', description: 'The first experiments, the first lines of code, and the curiosity that started the journey.', year: '2023', x: 24, y: 17, scale: 1 },
-  { id: 'lastmile', number: '02', title: 'LastMile', category: 'Software project', description: 'A milestone in building practical software and thinking through real user journeys.', year: '2024', x: 72, y: 34, scale: 1.2 },
-  { id: 'hospital', number: '03', title: 'AI Hospital System', category: 'Multi-agent AI', description: 'A multi-agent healthcare workflow built around intake, diagnosis, emergency support and coordination.', year: '2025', x: 29, y: 54, scale: 1.45 },
-  { id: 'optimization', number: '04', title: 'LLM Optimization Pipeline', category: 'AI engineering', description: 'A pipeline for quantization, pruning, speculative decoding and repeatable model benchmarking.', year: '2026', x: 74, y: 73, scale: 1.8 },
+  { id: 'beginning', number: '01', title: 'The Beginning', category: 'First steps', description: 'The first experiments, the first lines of code, and the curiosity that started the journey.', year: '2023', x: 78, y: 17, scale: 1 },
+  { id: 'lastmile', number: '02', title: 'LastMile', category: 'Software project', description: 'A milestone in building practical software and thinking through real user journeys.', year: '2024', x: 14, y: 34, scale: 1.1 },
+  { id: 'hospital', number: '03', title: 'AI Hospital System', category: 'Multi-agent AI', description: 'A multi-agent healthcare workflow built around intake, diagnosis, emergency support and coordination.', year: '2025', x: 87, y: 54, scale: 1.2 },
+  { id: 'optimization', number: '04', title: 'LLM Optimization Pipeline', category: 'AI engineering', description: 'A pipeline for quantization, pruning, speculative decoding and repeatable model benchmarking.', year: '2026', x: 14, y: 73, scale: 1.3 },
   { id: 'unknown', number: '05', title: 'Uncharted Territory', category: 'Still exploring', description: 'The next landmark has not been drawn yet. New work will extend the map as the journey continues.', year: 'Future', x: 86, y: 88, scale: 1.35 },
 ];
 
