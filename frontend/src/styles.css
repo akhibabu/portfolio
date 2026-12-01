@@ -48,7 +48,7 @@ main {
 .map-world {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: auto;
   overflow: hidden;
   pointer-events: none;
   background: #e7d8b5;
@@ -222,7 +222,7 @@ a:focus-visible {
 /* Introduction */
 .intro {
   position: relative;
-  z-index: 2;
+  z-index: auto;
   display: flex;
   min-height: min(900px, 100svh);
   align-items: center;
@@ -231,6 +231,7 @@ a:focus-visible {
 
 .intro-content {
   position: relative;
+  z-index: 2;
   width: min(690px, 100%);
   padding: 34px 42px 38px 0;
 }
@@ -315,6 +316,7 @@ a:focus-visible {
 
 .map-note {
   position: absolute;
+  z-index: 2;
   right: clamp(32px, 8vw, 120px);
   bottom: 100px;
   display: flex;
@@ -342,13 +344,15 @@ a:focus-visible {
 /* Milestone journey */
 .journey {
   position: relative;
-  z-index: 2;
+  z-index: auto;
   width: min(1080px, calc(100% - 52px));
   margin: 0 auto;
   padding: 100px 0 130px;
 }
 
 .section-heading {
+  position: relative;
+  z-index: 2;
   width: min(900px, 100%);
   margin: 0 auto 80px;
   padding: 24px 28px 30px;
@@ -388,6 +392,7 @@ footer h2 {
 
 .milestone {
   position: relative;
+  z-index: 2;
   display: grid;
   width: min(510px, 48%);
   min-height: 190px;
@@ -488,7 +493,7 @@ footer h2 {
 /* Closing section */
 footer {
   position: relative;
-  z-index: 2;
+  z-index: auto;
   display: flex;
   min-height: 570px;
   flex-direction: column;
@@ -498,6 +503,8 @@ footer {
   background: linear-gradient(180deg, rgba(232, 216, 182, 0), rgba(232, 216, 182, .9) 25%, rgba(232, 216, 182, .98));
   text-align: center;
 }
+
+footer > * { position: relative; z-index: 2; }
 
 footer .eyebrow { justify-content: center; }
 
