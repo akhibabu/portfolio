@@ -360,7 +360,7 @@ function DetailPage({
           <p>{location.role}</p>
         </section>
         <section className="fact-card">
-          <p className="eyebrow">TOOLS & TECHNOLOGIES</p>
+          <p className="eyebrow">{location.id === 'engineering-begins' ? "WHERE I’M LEARNING" : "TOOLS & TECHNOLOGIES"}</p>
           <div className="technology-list">
             {location.stack.map((item) => <span key={item}>{item}</span>)}
           </div>
