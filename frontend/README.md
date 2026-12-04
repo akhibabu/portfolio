@@ -1,6 +1,6 @@
 # Portfolio Atlas Frontend
 
-React + TypeScript + Vite frontend.
+React + TypeScript + Vite frontend for the interactive portfolio map.
 
 ## Setup
 
@@ -12,3 +12,12 @@ npm run dev
 The dev server runs at `http://localhost:5173` and proxies `/api` requests to FastAPI at `http://127.0.0.1:8000`.
 
 Run `npm run build` to type-check and create a production build.
+
+## How the portfolio is organized
+
+- `src/App.tsx` contains the map home, milestone interactions, detail-page layout and profile lakes.
+- `src/data/portfolio.json` is the single content source for the eight milestone stories and social links.
+- Clicking a map pin or milestone card opens a dedicated `#/location/<id>` field-journal page.
+- GitHub and LinkedIn open their profile pages. The LeetCode pool remains visibly unlinked until the correct personal profile URL is supplied.
+
+The water-drop sound is synthesized in the browser only after a user clicks a working profile link. It does not autoplay.
