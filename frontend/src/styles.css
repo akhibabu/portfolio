@@ -1310,3 +1310,32 @@ footer small {
   .lair-backdrop,
   .lair-map-art { transition: none; }
 }
+
+
+/* Entering a landmark should feel like moving from the atlas into a hidden map room. */
+.lair-backdrop {
+  animation: lair-unseal .8s cubic-bezier(.2,.75,.25,1) both;
+}
+.lair-map-art {
+  animation: lair-map-zoom .95s cubic-bezier(.2,.75,.25,1) both;
+}
+.detail-shell .detail-page {
+  animation: lair-journal-arrive .65s .08s ease-out both;
+}
+@keyframes lair-unseal {
+  from { opacity: .25; }
+  to { opacity: 1; }
+}
+@keyframes lair-map-zoom {
+  from { opacity: .12; transform: scale(1.11); }
+  to { opacity: .34; transform: scale(1.025); }
+}
+@keyframes lair-journal-arrive {
+  from { opacity: 0; transform: translateY(20px) scale(.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lair-backdrop,
+  .lair-map-art,
+  .detail-shell .detail-page { animation: none !important; }
+}
