@@ -224,6 +224,110 @@ function MapArtwork({
   );
 }
 
+function SecretLairBackground({ depth }: { depth: number }) {
+  return (
+    <div className="lair-backdrop" aria-hidden="true">
+      <svg
+        className="lair-map-art"
+        viewBox="0 0 1440 1900"
+        preserveAspectRatio="xMidYMin slice"
+      >
+        <defs>
+          <g id="lair-tree" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M0 35 20 0 40 35ZM7 24 20 -6 33 24ZM20 34V49" />
+          </g>
+          <g id="lair-mountain" stroke="currentColor" strokeWidth="5" strokeLinejoin="round">
+            <path d="M0 190 135 0 275 190Z" fill="rgba(91,58,30,.12)" />
+            <path d="m83 73 52-73 63 82-46-25-23 34-22-32Z" fill="rgba(245,225,184,.34)" />
+            <path d="m135 0 25 85 115 105H0Z" fill="rgba(95,59,28,.08)" />
+          </g>
+        </defs>
+
+        <g className="lair-topography" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M-100 260C90 80 260 90 430 220S760 320 910 150 1260 20 1530 210" />
+          <path d="M-110 300C90 120 260 130 430 260S760 360 910 190 1260 60 1540 250" />
+          <path d="M-120 340C90 160 260 170 430 300S760 400 910 230 1260 100 1550 290" />
+          <path d="M-80 760C110 560 320 590 500 730S860 850 1030 650 1320 590 1510 710" />
+          <path d="M-90 800C110 600 320 630 500 770S860 890 1030 690 1320 630 1520 750" />
+          <path d="M-100 840C110 640 320 670 500 810S860 930 1030 730 1320 670 1530 790" />
+          <path d="M-80 1330C150 1120 340 1180 520 1330S830 1450 1030 1260 1320 1200 1520 1350" />
+          <path d="M-90 1370C150 1160 340 1220 520 1370S830 1490 1030 1300 1320 1240 1530 1390" />
+          <path d="M-100 1410C150 1200 340 1260 520 1410S830 1530 1030 1340 1320 1280 1540 1430" />
+        </g>
+
+        <g className="lair-landmarks">
+          <use href="#lair-mountain" x="880" y="120" />
+          <use href="#lair-mountain" x="1080" y="230" transform="scale(.72) translate(430 90)" />
+          <use href="#lair-mountain" x="160" y="940" transform="scale(.68) translate(130 440)" />
+          <use href="#lair-mountain" x="820" y="1450" transform="scale(.58) translate(610 1030)" />
+
+          <g className="lair-forest">
+            {Array.from({ length: 22 }, (_, i) => (
+              <use key={i} href="#lair-tree" x={120 + ((i * 97) % 1180)} y={390 + ((i * 61) % 150)} />
+            ))}
+            {Array.from({ length: 26 }, (_, i) => (
+              <use key={i} href="#lair-tree" x={80 + ((i * 83) % 1240)} y={1060 + ((i * 73) % 210)} />
+            ))}
+          </g>
+
+          <path
+            className="lair-river"
+            d="M-40 500C180 420 210 660 430 640S740 450 850 620 1050 810 1240 740 1430 800 1490 900"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="18"
+            opacity=".2"
+          />
+          <path
+            className="lair-river-inner"
+            d="M-40 500C180 420 210 660 430 640S740 450 850 620 1050 810 1240 740 1430 800 1490 900"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="3"
+            opacity=".35"
+          />
+        </g>
+
+        <g className="lair-route" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeDasharray="13 20">
+          <path d="M220 1680C360 1570 310 1400 470 1290S650 1120 590 980 520 790 720 700 1010 590 930 430 1010 240 1190 190" />
+        </g>
+        <g className="lair-route-pins" fill="currentColor">
+          <circle cx="220" cy="1680" r="12" />
+          <circle cx="470" cy="1290" r="10" />
+          <circle cx="590" cy="980" r="10" />
+          <circle cx="720" cy="700" r="10" />
+          <circle cx="930" cy="430" r="10" />
+          <circle cx="1190" cy="190" r="12" />
+        </g>
+
+        <g className="lair-compass" transform="translate(180 260)" fill="none" stroke="currentColor" strokeWidth="4">
+          <circle r="76" />
+          <circle r="58" strokeWidth="2" />
+          <path d="M0-95 18-12 0 0-18-12ZM0 95-18 12 0 0 18 12ZM-95 0-12-18 0 0-12 18ZM95 0 12 18 0 0 12-18Z" fill="currentColor" opacity=".26" />
+          <path d="M0-96V96M-96 0H96" strokeWidth="2" />
+        </g>
+        <g className="lair-treasure" transform="translate(1190 1060)" stroke="currentColor" fill="none" strokeWidth="12" strokeLinecap="round">
+          <path d="M-52-52 52 52M52-52-52 52" />
+        </g>
+        <g className="lair-map-labels" fill="currentColor" fontFamily="Georgia,serif" letterSpacing="8">
+          <text x="180" y="155" fontSize="28">THE HIDDEN REACH</text>
+          <text x="1130" y="1010" fontSize="20" textAnchor="middle">MARKED</text>
+          <text x="1130" y="1040" fontSize="20" textAnchor="middle">BY THE JOURNEY</text>
+          <text x="220" y="1750" fontSize="19">ENTRY</text>
+        </g>
+
+        <g className="lair-border" fill="none" stroke="currentColor" strokeWidth="3">
+          <path d="M45 34Q80 10 115 34H1325Q1360 10 1395 34V1865Q1360 1890 1325 1865H115Q80 1890 45 1865Z" />
+          <path d="M61 51Q85 34 112 51H1328Q1355 34 1379 51V1848Q1355 1865 1328 1848H112Q85 1865 61 1848Z" strokeWidth="1.5" />
+        </g>
+      </svg>
+      <div className="lair-paper-grain" />
+      <div className="lair-vignette" />
+      <div className="lair-depth-mark">DEPTH {String(depth).padStart(2, '0')} / 08</div>
+    </div>
+  );
+}
+
 function DetailPage({
   location,
   onBack,
@@ -243,7 +347,10 @@ function DetailPage({
       <header className="detail-hero">
         <p className="eyebrow"><span /> {location.category}</p>
         <p className="detail-year">{location.year}</p>
-        <h1>{location.title}</h1>
+        <div className="detail-title-line">
+          <span className="detail-title-number" aria-label={`Landmark ${location.number}`}>{location.number}</span>
+          <h1>{location.title}</h1>
+        </div>
         <p className="detail-summary">{location.summary}</p>
       </header>
 
@@ -406,8 +513,8 @@ export default function App() {
 
   if (activeLocation) {
     return (
-      <main className="site-shell detail-shell">
-        <MapArtwork locations={locations} activeId={activeLocation.id} onSelect={openLocation} />
+      <main className="site-shell detail-shell" data-depth={Number(activeLocation.number) || 1}>
+        <SecretLairBackground depth={Number(activeLocation.number) || 1} />
         <header className="topbar">
           <a className="wordmark" href="#top" onClick={(event) => { event.preventDefault(); goHome(); }}>
             <span className="wordmark-mark">AS</span>
