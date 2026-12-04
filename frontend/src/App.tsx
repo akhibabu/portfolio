@@ -427,6 +427,72 @@ function DetailPage({
   );
 }
 
+const mediumStories = [
+  { title: 'THE YOUNG KING', label: 'PROLOGUE', description: 'The origins of the Seven Dynasties, the fall of Kael and the rise of Otto.', url: 'https://medium.com/@sunkishalaakhil/the-young-king-a3b93b24095b', reading: '9 min read' },
+  { title: 'THE YOUNG KID CHAPTER 2— QUEEN', label: 'CHAPTER 02', description: 'The next chapter in the ongoing fantasy serial.', url: 'https://medium.com/@sunkishalaakhil/the-young-kid-c1e3e2e4b7cd', reading: 'Read on Medium' },
+  { title: 'THE YOUNG KING CHAPTER 1 — DEATH', label: 'CHAPTER 01', description: 'A war at sea, an immortal emperor and the fate of the Mann dynasty.', url: 'https://medium.com/@sunkishalaakhil/the-young-king-6ab7c7545d10', reading: 'Read on Medium' },
+];
+
+function playCastleSound() {
+  try {
+    const audio = new window.AudioContext();
+    const now = audio.currentTime;
+    [110, 164.81, 246.94].forEach((frequency, index) => {
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      const start = now + index * 0.07;
+      oscillator.type = index === 0 ? 'triangle' : 'sine';
+      oscillator.frequency.setValueAtTime(frequency, start);
+      oscillator.frequency.exponentialRampToValueAtTime(frequency * 0.72, start + 0.7);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(index === 0 ? 0.12 : 0.045, start + 0.035);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.95);
+      oscillator.connect(gain);
+      gain.connect(audio.destination);
+      oscillator.start(start);
+      oscillator.stop(start + 0.98);
+    });
+    window.setTimeout(() => { void audio.close(); }, 1250);
+  } catch {
+    // The castle remains navigable if browser audio is unavailable.
+  }
+}
+
+function MediumCastle({ onBack }: { onBack: () => void }) {
+  return (
+    <main className="medium-castle-page">
+      <div className="castle-hall-art" aria-hidden="true">
+        <div className="hall-arch hall-arch-left" />
+        <div className="hall-arch hall-arch-right" />
+        <div className="hall-window" />
+        <div className="hall-floor" />
+        <div className="hall-candle candle-one" />
+        <div className="hall-candle candle-two" />
+      </div>
+      <header className="castle-topbar">
+        <button className="castle-back" onClick={onBack}>← Return to the atlas</button>
+        <a href="https://medium.com/@sunkishalaakhil" target="_blank" rel="noreferrer">MEDIUM / SUNKISHALAAKHIL ↗</a>
+      </header>
+      <section className="castle-library">
+        <p className="castle-kicker">THE WRITER'S KEEP · PRIVATE COLLECTION</p>
+        <h1>The Hall of Stories</h1>
+        <p className="castle-intro">Beyond the map lies a quieter room. These are the stories and chapters I have published on Medium, gathered here like manuscripts in an old castle library.</p>
+        <div className="manuscript-shelf">
+          {mediumStories.map((story, index) => (
+            <a className="manuscript" href={story.url} target="_blank" rel="noreferrer" key={story.url}>
+              <span className="manuscript-index">{String(index + 1).padStart(2, '0')} / {story.label}</span>
+              <h2>{story.title}</h2>
+              <p>{story.description}</p>
+              <span className="manuscript-open">{story.reading} <b>↗</b></span>
+            </a>
+          ))}
+        </div>
+        <a className="castle-profile-link" href="https://medium.com/@sunkishalaakhil" target="_blank" rel="noreferrer">Explore all writing on Medium ↗</a>
+      </section>
+    </main>
+  );
+}
+
 function readLocationFromHash(locations: PortfolioLocation[]) {
   const match = window.location.hash.match(/^#\/location\/([^/]+)$/);
   if (!match) return null;
@@ -438,6 +504,7 @@ export default function App() {
   const [locations, setLocations] = useState<PortfolioLocation[]>(fallbackData.locations);
   const [activeId, setActiveId] = useState(fallbackData.locations[0]?.id ?? '');
   const [activeLocationId, setActiveLocationId] = useState<string | null>(() => readLocationFromHash(fallbackData.locations));
+  const [showMediumCastle, setShowMediumCastle] = useState(() => window.location.hash === '#/medium');
 
   const activeLocation = useMemo(
     () => locations.find((location) => location.id === activeLocationId) ?? null,
@@ -454,6 +521,7 @@ export default function App() {
         setLocations(data.locations);
         setActiveId((current) => data.locations.some((location) => location.id === current) ? current : data.locations[0]?.id ?? '');
         setActiveLocationId(readLocationFromHash(data.locations));
+      setShowMediumCastle(window.location.hash === '#/medium');
       })
       .catch(() => {
         // Bundled JSON remains available when the Python API is not running.
@@ -463,6 +531,7 @@ export default function App() {
   useEffect(() => {
     const syncRoute = () => {
       setActiveLocationId(readLocationFromHash(locations));
+      setShowMediumCastle(window.location.hash === '#/medium');
     };
     window.addEventListener('popstate', syncRoute);
     window.addEventListener('hashchange', syncRoute);
@@ -505,11 +574,22 @@ export default function App() {
 
   const goHome = () => {
     window.history.pushState({}, '', '#top');
+    setShowMediumCastle(false);
     setActiveLocationId(null);
     window.setTimeout(() => {
       document.getElementById('top')?.scrollIntoView({ behavior: 'smooth' });
     }, 0);
   };
+
+  const openMediumCastle = () => {
+    playCastleSound();
+    window.history.pushState({}, '', '#/medium');
+    setActiveLocationId(null);
+    setShowMediumCastle(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  if (showMediumCastle) return <MediumCastle onBack={goHome} />;
 
   if (activeLocation) {
     return (
@@ -605,6 +685,10 @@ export default function App() {
         <p className="eyebrow"><span /> THE MAP IS STILL UNFOLDING</p>
         <h2>There is more to discover.</h2>
         <p>New work will add new places to this map.</p>
+        <button className="castle-gate" onClick={openMediumCastle}>
+          <span className="castle-gate-icon" aria-hidden="true">♜</span>
+          <span><small>THE WRITER’S KEEP</small><strong>Enter the castle of stories</strong><em>Medium articles & chapters ↗</em></span>
+        </button>
         <a className="footer-link" href="#top">Return to the beginning <span aria-hidden="true">↑</span></a>
         <small>© {new Date().getFullYear()} Akhil Sreeram Sunkishala</small>
       </footer>
