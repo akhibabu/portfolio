@@ -940,14 +940,15 @@ footer small {
   .milestone,
   .milestone:nth-child(even),
   .milestone:nth-child(odd) {
-    width: 100%;
+    width: 78%;
     min-height: 0;
     grid-template-columns: 34px minmax(0, 1fr) 24px;
     gap: 11px;
-    align-self: stretch;
+    align-self: flex-start;
     margin: 0 0 22px;
     padding: 21px 16px;
   }
+  .milestone:nth-child(even) { align-self: flex-end; }
   .milestone-number, .milestone-open { width: 32px; height: 32px; }
   .milestone h3 { font-size: 22px; }
   .milestone-description { font-size: 11px; line-height: 1.7; }
