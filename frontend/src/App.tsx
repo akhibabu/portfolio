@@ -53,26 +53,30 @@ const fallbackData = portfolio as PortfolioData;
 function playWaterDrop() {
   try {
     const audio = new window.AudioContext();
-    const oscillator = audio.createOscillator();
-    const gain = audio.createGain();
     const now = audio.currentTime;
+    const master = audio.createGain();
+    master.gain.value = 0.72;
+    master.connect(audio.destination);
 
-    oscillator.type = 'sine';
-    oscillator.frequency.setValueAtTime(760, now);
-    oscillator.frequency.exponentialRampToValueAtTime(420, now + 0.18);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.045, now + 0.018);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.23);
-
-    oscillator.connect(gain);
-    gain.connect(audio.destination);
-    oscillator.start(now);
-    oscillator.stop(now + 0.24);
-    window.setTimeout(() => {
-      void audio.close();
-    }, 360);
+    // Layered resonances create a rounded water drop with a light splash tail.
+    [920, 1380, 620].forEach((frequency, index) => {
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      const startAt = now + index * 0.025;
+      oscillator.type = index === 1 ? 'triangle' : 'sine';
+      oscillator.frequency.setValueAtTime(frequency, startAt);
+      oscillator.frequency.exponentialRampToValueAtTime(frequency * 0.48, startAt + 0.22);
+      gain.gain.setValueAtTime(0.0001, startAt);
+      gain.gain.exponentialRampToValueAtTime(index === 1 ? 0.012 : 0.035, startAt + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.28);
+      oscillator.connect(gain);
+      gain.connect(master);
+      oscillator.start(startAt);
+      oscillator.stop(startAt + 0.29);
+    });
+    window.setTimeout(() => { void audio.close(); }, 480);
   } catch {
-    // Some browsers or device settings may block Web Audio. The link still works.
+    // The profile link remains usable if browser audio is unavailable.
   }
 }
 
