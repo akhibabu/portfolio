@@ -212,6 +212,7 @@ a:focus-visible,
 .intro {
   position: relative;
   z-index: 2;
+  pointer-events: none;
   display: flex;
   min-height: min(920px, 100svh);
   align-items: center;
@@ -221,6 +222,7 @@ a:focus-visible,
 .intro-content {
   position: relative;
   z-index: 3;
+  pointer-events: auto;
   width: min(690px, 62%);
   padding: 34px 42px 38px 0;
 }
@@ -307,6 +309,7 @@ a:focus-visible,
 .map-note {
   position: absolute;
   z-index: 3;
+  pointer-events: none;
   right: clamp(32px, 8vw, 120px);
   bottom: 84px;
   display: flex;
@@ -335,6 +338,7 @@ a:focus-visible,
 .water-links {
   position: absolute;
   z-index: 4;
+  pointer-events: auto;
   top: 28%;
   right: clamp(28px, 8vw, 126px);
   width: min(360px, 32%);
@@ -435,6 +439,7 @@ a:focus-visible,
 .journey {
   position: relative;
   z-index: 2;
+  pointer-events: none;
   width: min(1080px, calc(100% - 52px));
   margin: 0 auto;
   padding: 100px 0 140px;
@@ -443,6 +448,7 @@ a:focus-visible,
 .section-heading {
   position: relative;
   z-index: 3;
+  pointer-events: auto;
   width: min(900px, 100%);
   margin: 0 auto 80px;
   padding: 24px 28px 30px;
@@ -480,6 +486,7 @@ a:focus-visible,
 .milestone {
   position: relative;
   z-index: 3;
+  pointer-events: auto;
   display: grid;
   width: min(560px, 49%);
   min-height: 195px;
@@ -841,6 +848,7 @@ a:focus-visible,
 footer {
   position: relative;
   z-index: 2;
+  pointer-events: none;
   display: flex;
   min-height: 540px;
   flex-direction: column;
@@ -851,6 +859,7 @@ footer {
   text-align: center;
 }
 
+footer > * { pointer-events: auto; }
 footer .eyebrow { justify-content: center; }
 footer h2 {
   max-width: 700px;
