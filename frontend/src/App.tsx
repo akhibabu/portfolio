@@ -1,31 +1,131 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import portfolio from './data/portfolio.json';
 
-type Milestone = {
+type ProofItem = {
+  label: string;
+  url: string | null;
+  kind: string;
+  note: string;
+};
+
+type StorySection = {
+  heading: string;
+  paragraphs: string[];
+  bullets: string[];
+};
+
+type PortfolioLocation = {
   id: string;
   number: string;
   title: string;
   category: string;
-  description: string;
   year: string;
   x: number;
   y: number;
   scale: number;
+  summary: string;
+  role: string;
+  stack: string[];
+  sections: StorySection[];
+  challenges: string[];
+  lessons: string[];
+  proof: ProofItem[];
+  proofNote: string;
 };
 
-const fallbackMilestones: Milestone[] = [
-  { id: 'beginning', number: '01', title: 'The Beginning', category: 'First steps', description: 'The first experiments, the first lines of code, and the curiosity that started the journey.', year: '2023', x: 78, y: 17, scale: 1 },
-  { id: 'lastmile', number: '02', title: 'LastMile', category: 'Software project', description: 'A milestone in building practical software and thinking through real user journeys.', year: '2024', x: 14, y: 34, scale: 1.1 },
-  { id: 'hospital', number: '03', title: 'AI Hospital System', category: 'Multi-agent AI', description: 'A multi-agent healthcare workflow built around intake, diagnosis, emergency support and coordination.', year: '2025', x: 87, y: 54, scale: 1.2 },
-  { id: 'optimization', number: '04', title: 'LLM Optimization Pipeline', category: 'AI engineering', description: 'A pipeline for quantization, pruning, speculative decoding and repeatable model benchmarking.', year: '2026', x: 14, y: 73, scale: 1.3 },
-  { id: 'unknown', number: '05', title: 'Uncharted Territory', category: 'Still exploring', description: 'The next landmark has not been drawn yet. New work will extend the map as the journey continues.', year: 'Future', x: 86, y: 88, scale: 1.35 },
-];
+type SocialLink = {
+  label: string;
+  url: string | null;
+  note: string;
+};
+
+type PortfolioData = {
+  socialLinks: {
+    github: SocialLink;
+    linkedin: SocialLink;
+    leetcode: SocialLink;
+  };
+  locations: PortfolioLocation[];
+};
+
+const fallbackData = portfolio as PortfolioData;
+
+function playWaterDrop() {
+  try {
+    const audio = new window.AudioContext();
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+    const now = audio.currentTime;
+
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(760, now);
+    oscillator.frequency.exponentialRampToValueAtTime(420, now + 0.18);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.045, now + 0.018);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.23);
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+    oscillator.start(now);
+    oscillator.stop(now + 0.24);
+    window.setTimeout(() => {
+      void audio.close();
+    }, 360);
+  } catch {
+    // Some browsers or device settings may block Web Audio. The link still works.
+  }
+}
+
+function WaterLinks({ links }: { links: PortfolioData['socialLinks'] }) {
+  const lakes = [
+    { id: 'github', ...links.github },
+    { id: 'linkedin', ...links.linkedin },
+    { id: 'leetcode', ...links.leetcode },
+  ];
+
+  return (
+    <div className="water-links" aria-label="Social profiles">
+      <p className="water-caption">FIND ME ACROSS THE MAP</p>
+      <div className="lake-cluster">
+        {lakes.map((lake) => (
+          lake.url ? (
+            <a
+              key={lake.id}
+              className={`water-lake lake-${lake.id}`}
+              href={lake.url}
+              target="_blank"
+              rel="noreferrer"
+              onClick={playWaterDrop}
+              aria-label={`Open ${lake.label}: ${lake.note}`}
+            >
+              <span className="lake-ripple" aria-hidden="true" />
+              <span className="lake-name">{lake.label}</span>
+              <span className="lake-note">{lake.note}</span>
+            </a>
+          ) : (
+            <div
+              key={lake.id}
+              className={`water-lake lake-${lake.id} lake-disabled`}
+              title="Personal profile URL still needed"
+              aria-label="LeetCode profile link is not connected yet"
+            >
+              <span className="lake-ripple" aria-hidden="true" />
+              <span className="lake-name">{lake.label}</span>
+              <span className="lake-note">Profile link needed</span>
+            </div>
+          )
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function MapArtwork({
-  milestones,
+  locations,
   activeId,
   onSelect,
 }: {
-  milestones: Milestone[];
+  locations: PortfolioLocation[];
   activeId: string;
   onSelect: (id: string) => void;
 }) {
@@ -36,7 +136,7 @@ function MapArtwork({
         viewBox="0 0 1000 1900"
         preserveAspectRatio="none"
         role="img"
-        aria-label="Antique map with mountain ranges, rivers, forests and an exploration route"
+        aria-label="Antique map with mountains, rivers, forests and an exploration route"
       >
         <defs>
           <pattern id="paper-grain" width="38" height="38" patternUnits="userSpaceOnUse">
@@ -54,13 +154,11 @@ function MapArtwork({
             <path d="m52 0 8 35 52 45H0Z" fill="#9d8968" opacity=".4" />
           </g>
         </defs>
-
         <rect width="1000" height="1900" fill="#e7d8b5" />
         <rect width="1000" height="1900" fill="url(#paper-grain)" />
         <path d="M-30 120 C180 40 250 180 390 125 S700 35 1030 145 L1030 430 C820 520 700 410 540 480 S160 540 -30 430Z" fill="#c7c39a" opacity=".48" />
         <path d="M-40 650 C150 520 310 610 430 690 S760 820 1040 650 L1040 1050 C820 1170 660 1020 480 1090 S140 1120 -40 1030Z" fill="#c0bd91" opacity=".43" />
         <path d="M-20 1330 C180 1210 350 1330 500 1390 S790 1460 1030 1320 L1030 1900H-20Z" fill="#c3bd8e" opacity=".4" />
-
         <g opacity=".95">
           <use href="#peak" x="80" y="215" />
           <use href="#peak" x="170" y="180" />
@@ -78,7 +176,6 @@ function MapArtwork({
           <use href="#peak" x="460" y="1540" />
           <use href="#peak" x="560" y="1630" />
         </g>
-
         <g opacity=".82">
           {Array.from({ length: 38 }, (_, i) => (
             <use key={i} href="#pine" x={(i * 83) % 970} y={330 + ((i * 137) % 220)} transform="scale(.8)" />
@@ -90,13 +187,11 @@ function MapArtwork({
             <use key={i} href="#pine" x={(i * 97) % 970} y={1430 + ((i * 89) % 300)} transform="scale(.82)" />
           ))}
         </g>
-
         <path d="M-20 500 C160 470 180 610 330 600 S500 460 620 560 770 700 1020 620" fill="none" stroke="#789b9a" strokeWidth="24" opacity=".7" />
         <path d="M-20 500 C160 470 180 610 330 600 S500 460 620 560 770 700 1020 620" fill="none" stroke="#d4e0ce" strokeWidth="5" opacity=".9" />
         <path d="M1020 1120 C850 1080 790 1180 690 1150 S500 1030 390 1120 200 1290 -20 1200" fill="none" stroke="#789b9a" strokeWidth="26" opacity=".72" />
         <path d="M1020 1120 C850 1080 790 1180 690 1150 S500 1030 390 1120 200 1290 -20 1200" fill="none" stroke="#d4e0ce" strokeWidth="5" />
-        <path d="M780 323 C630 380 330 570 140 646 S570 880 870 1026 S440 1240 140 1387 S600 1550 860 1672" fill="none" stroke="#a47742" strokeWidth="5" strokeDasharray="13 15" opacity=".8" />
-
+        <path d="M820 300 C640 360 350 560 150 640 S560 870 850 1020 S440 1230 150 1380 S600 1550 850 1670" fill="none" stroke="#a47742" strokeWidth="5" strokeDasharray="13 15" opacity=".8" />
         <g fill="#79694d" fontFamily="Georgia,serif" fontSize="25" letterSpacing="5" opacity=".7">
           <text x="500" y="95" textAnchor="middle">THE NORTHERN REACH</text>
           <text x="500" y="910" textAnchor="middle">THE OLD WOODLANDS</text>
@@ -108,20 +203,20 @@ function MapArtwork({
       </svg>
 
       <div className="map-markers">
-        {milestones.map((milestone) => (
+        {locations.map((location) => (
           <button
-            key={milestone.id}
-            className={`map-marker ${activeId === milestone.id ? 'is-active' : ''} ${milestone.id === 'unknown' ? 'is-future' : ''}`}
+            key={location.id}
+            className={`map-marker ${activeId === location.id ? 'is-active' : ''}`}
             style={{
-              left: `${milestone.x}%`,
-              top: `${milestone.y}%`,
-              transform: `translate(-50%, -50%) scale(${Math.min(milestone.scale, 1.35)})`,
+              left: `${location.x}%`,
+              top: `${location.y}%`,
+              transform: `translate(-50%, -50%) scale(${Math.min(location.scale, 1.4)})`,
             }}
-            onClick={() => onSelect(milestone.id)}
-            aria-label={`Explore ${milestone.title}`}
-            title={milestone.title}
+            onClick={() => onSelect(location.id)}
+            aria-label={`Open location ${location.number}: ${location.title}`}
+            title={location.title}
           >
-            <span>{milestone.number}</span>
+            <span>{location.number}</span>
           </button>
         ))}
       </div>
@@ -129,25 +224,155 @@ function MapArtwork({
   );
 }
 
+function DetailPage({
+  location,
+  onBack,
+}: {
+  location: PortfolioLocation;
+  onBack: () => void;
+}) {
+  return (
+    <div className="detail-page">
+      <div className="detail-topline">
+        <button className="back-link" onClick={onBack}>
+          <span aria-hidden="true">←</span> Back to the atlas
+        </button>
+        <span className="detail-coordinate">FIELD JOURNAL / {location.number}</span>
+      </div>
+
+      <header className="detail-hero">
+        <p className="eyebrow"><span /> {location.category}</p>
+        <p className="detail-year">{location.year}</p>
+        <h1>{location.title}</h1>
+        <p className="detail-summary">{location.summary}</p>
+      </header>
+
+      <div className="detail-facts">
+        <section className="fact-card">
+          <p className="eyebrow">MY ROLE</p>
+          <p>{location.role}</p>
+        </section>
+        <section className="fact-card">
+          <p className="eyebrow">TOOLS & TECHNOLOGIES</p>
+          <div className="technology-list">
+            {location.stack.map((item) => <span key={item}>{item}</span>)}
+          </div>
+        </section>
+      </div>
+
+      <div className="journal-layout">
+        <div className="journal-main">
+          {location.sections.map((section, index) => (
+            <section className="journal-section" key={section.heading}>
+              <p className="journal-index">CHAPTER {String(index + 1).padStart(2, '0')}</p>
+              <h2>{section.heading}</h2>
+              {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {section.bullets.length > 0 && (
+                <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+              )}
+            </section>
+          ))}
+          <section className="journal-section challenge-section">
+            <p className="journal-index">FIELD NOTES</p>
+            <h2>Challenges I worked through</h2>
+            <ul>{location.challenges.map((challenge) => <li key={challenge}>{challenge}</li>)}</ul>
+          </section>
+          <section className="journal-section">
+            <p className="journal-index">WHAT REMAINED</p>
+            <h2>What I learned</h2>
+            <ul>{location.lessons.map((lesson) => <li key={lesson}>{lesson}</li>)}</ul>
+          </section>
+        </div>
+
+        <aside className="proof-panel">
+          <p className="eyebrow"><span /> PROOF OF WORK</p>
+          <h2>Artifacts & source</h2>
+          <div className="proof-links">
+            {location.proof.map((proof) => (
+              proof.url ? (
+                <a key={proof.label} href={proof.url} target="_blank" rel="noreferrer">
+                  <span className="proof-kind">{proof.kind}</span>
+                  <strong>{proof.label}</strong>
+                  <small>{proof.note}</small>
+                  <span className="proof-arrow" aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <div className="proof-unavailable" key={proof.label}>
+                  <span className="proof-kind">{proof.kind}</span>
+                  <strong>{proof.label}</strong>
+                  <small>{proof.note}</small>
+                </div>
+              )
+            ))}
+          </div>
+          <p className="proof-note">{location.proofNote}</p>
+        </aside>
+      </div>
+
+      <div className="detail-end">
+        <p className="eyebrow">END OF FIELD JOURNAL / {location.number}</p>
+        <h2>Keep exploring.</h2>
+        <button className="back-link" onClick={onBack}>
+          <span aria-hidden="true">←</span> Return to all landmarks
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function readLocationFromHash(locations: PortfolioLocation[]) {
+  const match = window.location.hash.match(/^#\/location\/([^/]+)$/);
+  if (!match) return null;
+  const id = decodeURIComponent(match[1]);
+  return locations.some((location) => location.id === id) ? id : null;
+}
+
 export default function App() {
-  const [milestones, setMilestones] = useState<Milestone[]>(fallbackMilestones);
-  const [activeId, setActiveId] = useState('beginning');
+  const [locations, setLocations] = useState<PortfolioLocation[]>(fallbackData.locations);
+  const [activeId, setActiveId] = useState(fallbackData.locations[0]?.id ?? '');
+  const [activeLocationId, setActiveLocationId] = useState<string | null>(() => readLocationFromHash(fallbackData.locations));
+
+  const activeLocation = useMemo(
+    () => locations.find((location) => location.id === activeLocationId) ?? null,
+    [locations, activeLocationId],
+  );
 
   useEffect(() => {
-    fetch('/api/milestones')
+    fetch('/api/portfolio')
       .then((response) => {
-        if (!response.ok) throw new Error('Unable to load milestones');
-        return response.json() as Promise<Milestone[]>;
+        if (!response.ok) throw new Error('Portfolio API unavailable');
+        return response.json() as Promise<PortfolioData>;
       })
-      .then(setMilestones)
+      .then((data) => {
+        setLocations(data.locations);
+        setActiveId((current) => data.locations.some((location) => location.id === current) ? current : data.locations[0]?.id ?? '');
+        setActiveLocationId(readLocationFromHash(data.locations));
+      })
       .catch(() => {
-        // Keep the local fallback content available when the API is not running.
+        // Bundled JSON remains available when the Python API is not running.
       });
   }, []);
 
   useEffect(() => {
-    const sections = milestones
-      .map((milestone) => document.getElementById(milestone.id))
+    const syncRoute = () => {
+      setActiveLocationId(readLocationFromHash(locations));
+    };
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
+  }, [locations]);
+
+  useEffect(() => {
+    if (activeLocationId) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+
+    const sections = locations
+      .map((location) => document.getElementById(location.id))
       .filter((section): section is HTMLElement => section !== null);
 
     const observer = new IntersectionObserver(
@@ -155,7 +380,6 @@ export default function App() {
         const visibleSections = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
         if (visibleSections[0]) setActiveId(visibleSections[0].target.id);
       },
       { rootMargin: '-25% 0px -45% 0px', threshold: [0.1, 0.25, 0.5] },
@@ -163,18 +387,44 @@ export default function App() {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, [milestones]);
+  }, [locations, activeLocationId]);
 
-  const selectMilestone = (id: string) => {
+  const openLocation = (id: string) => {
     setActiveId(id);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    window.history.pushState({}, '', `#/location/${encodeURIComponent(id)}`);
+    setActiveLocationId(id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const goHome = () => {
+    window.history.pushState({}, '', '#top');
+    setActiveLocationId(null);
+    window.setTimeout(() => {
+      document.getElementById('top')?.scrollIntoView({ behavior: 'smooth' });
+    }, 0);
+  };
+
+  if (activeLocation) {
+    return (
+      <main className="site-shell detail-shell">
+        <MapArtwork locations={locations} activeId={activeLocation.id} onSelect={openLocation} />
+        <header className="topbar">
+          <a className="wordmark" href="#top" onClick={(event) => { event.preventDefault(); goHome(); }}>
+            <span className="wordmark-mark">AS</span>
+            <span className="wordmark-label">PORTFOLIO ATLAS</span>
+          </a>
+          <button className="nav-return" onClick={goHome}>Return to map <span aria-hidden="true">↗</span></button>
+        </header>
+        <DetailPage location={activeLocation} onBack={goHome} />
+      </main>
+    );
+  }
+
   return (
-    <main>
-      <div className="map-vignette" aria-hidden="true" />
+    <main className="site-shell">
+      <MapArtwork locations={locations} activeId={activeId} onSelect={openLocation} />
       <header className="topbar">
-        <a className="wordmark" href="#top" aria-label="Back to introduction">
+        <a className="wordmark" href="#top">
           <span className="wordmark-mark">AS</span>
           <span className="wordmark-label">PORTFOLIO ATLAS</span>
         </a>
@@ -184,8 +434,6 @@ export default function App() {
         </nav>
       </header>
 
-      <MapArtwork milestones={milestones} activeId={activeId} onSelect={selectMilestone} />
-
       <section className="intro" id="top">
         <div className="intro-content">
           <p className="eyebrow"><span /> A PERSONAL EXPLORATION</p>
@@ -193,7 +441,7 @@ export default function App() {
           <p className="intro-copy">
             Developer. Builder. Curious by nature.
             <br />
-            A map of the things I have made, learned and discovered.
+            Eight landmarks tracing the journey from my first year of engineering to the systems I build today.
           </p>
           <a className="explore-link" href="#journey">
             Begin the journey <span aria-hidden="true">↓</span>
@@ -202,45 +450,45 @@ export default function App() {
         <div className="map-note" aria-hidden="true">
           <span className="map-note-line" />
           <span>FIELD NOTES</span>
-          <strong>01 / ∞</strong>
+          <strong>01 / 08</strong>
         </div>
+        <WaterLinks links={fallbackData.socialLinks} />
       </section>
 
       <section className="journey" id="journey">
         <div className="section-heading">
           <p className="eyebrow"><span /> THE JOURNEY SO FAR</p>
           <h2>Landmarks along the way</h2>
-          <p>Each marker opens a chapter in the work behind it.</p>
+          <p>Choose a marker or a field note to open the full story behind it.</p>
         </div>
 
         <div className="milestone-list">
-          {milestones.map((milestone) => (
+          {locations.map((location) => (
             <article
-              className={`milestone ${activeId === milestone.id ? 'selected' : ''}`}
-              id={milestone.id}
-              key={milestone.id}
-              onMouseEnter={() => setActiveId(milestone.id)}
-              onFocus={() => setActiveId(milestone.id)}
+              className={`milestone ${activeId === location.id ? 'selected' : ''}`}
+              id={location.id}
+              key={location.id}
+              role="link"
+              tabIndex={0}
+              aria-label={`Open ${location.title} detail page`}
+              onClick={() => openLocation(location.id)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  openLocation(location.id);
+                }
+              }}
+              onMouseEnter={() => setActiveId(location.id)}
+              onFocus={() => setActiveId(location.id)}
             >
-              <button
-                className="milestone-number"
-                onClick={() => selectMilestone(milestone.id)}
-                aria-label={`Go to map location ${milestone.number}`}
-              >
-                {milestone.number}
-              </button>
+              <span className="milestone-number">{location.number}</span>
               <div className="milestone-copy">
-                <p className="eyebrow">{milestone.category} <span>·</span> {milestone.year}</p>
-                <h3>{milestone.title}</h3>
-                <p className="milestone-description">{milestone.description}</p>
+                <p className="eyebrow">{location.category} <span>·</span> {location.year}</p>
+                <h3>{location.title}</h3>
+                <p className="milestone-description">{location.summary}</p>
+                <span className="milestone-cta">Open field journal <span aria-hidden="true">↗</span></span>
               </div>
-              <button
-                className="milestone-open"
-                onClick={() => selectMilestone(milestone.id)}
-                aria-label={`Locate ${milestone.title} on map`}
-              >
-                ↗
-              </button>
+              <span className="milestone-open" aria-hidden="true">↗</span>
             </article>
           ))}
         </div>
