@@ -18,7 +18,7 @@ Run `npm run build` to type-check and create a production build.
 - `src/App.tsx` contains the map home, milestone interactions, detail-page layout and profile lakes.
 - `src/data/portfolio.json` is the single content source for the eight milestone stories and social links.
 - Clicking a map pin or milestone card opens a dedicated `#/location/<id>` field-journal page.
-- GitHub and LinkedIn open their profile pages. The LeetCode pool remains visibly unlinked until the correct personal profile URL is supplied.
+- GitHub, LinkedIn and LeetCode open their respective profile pages from the homepage water lakes.
 
 The water-drop sound is synthesized in the browser only after a user clicks a working profile link. It does not autoplay.
 
