@@ -144,7 +144,7 @@
       "y": 38,
       "scale": 1.15,
       "summary": "A focused entertainment-ticket booking platform for movies, concerts and stand-up comedy, built around event discovery, seat selection and booking validation.",
-      "role": "The project record documents the event-browsing and booking workflow, interactive seat selection, booking validation, duplicate-booking prevention and the system design artefacts.",
+      "role": "I developed the full-stack ShowSpot booking platform and documented its design and testing. My recorded work covers the event discovery and booking journey, interactive seat selection, booking summary, frontend validation, backend duplicate-booking rejection, and the diagrams used to explain the system.",
       "stack": [
         "HTML5",
         "CSS3",
@@ -237,7 +237,7 @@
       "y": 46,
       "scale": 1.2,
       "summary": "A group research-and-implementation project exploring chaotic image encryption for 12-bit medical imagery using hybrid chaotic maps and an optimised dynamic 12×12 S-Box.",
-      "role": "I was one of the three listed team members. The presentation records the team's work on dynamic S-Box generation, chaotic sequence generation, permutation, substitution, diffusion and statistical security evaluation.",
+      "role": "I contributed as one of the three listed team members. The team presentation documents work on the optimized dynamic 12×12 S-Box, chaotic parameter initialization, permutation and substitution, diffusion, cipher-pixel chaining, and statistical security evaluation. The source material does not assign each module to an individual, so this page distinguishes team contributions from a personal module split.",
       "stack": [
         "Python",
         "NumPy",
@@ -329,7 +329,7 @@
       "y": 54,
       "scale": 1.25,
       "summary": "A self-healing cloud-infrastructure project focused on detecting common faults and automating recovery workflows across AWS EC2 and S3, with GCP service integration.",
-      "role": "Your resume describes building the fault-detection and remediation system and integrating cloud-service APIs for repeatable compute and storage recovery.",
+      "role": "I built the automated fault-detection and remediation workflow described in my resume, focused on AWS EC2 and S3 and integrated with cloud-service APIs for repeatable compute and storage recovery. The resume also lists GCP in the project stack.",
       "stack": [
         "Python",
         "AWS EC2",
@@ -402,7 +402,7 @@
       "y": 62,
       "scale": 1.3,
       "summary": "A clinical decision-support platform that coordinates specialized healthcare workflows through a FastAPI backend, Supabase data layer and a centralized multi-provider AI orchestration system.",
-      "role": "I worked on the full-stack project and its agent-based architecture. The public repository documents the frontend, API, agent pipelines, provider orchestration, Supabase integration and engineering safeguards.",
+      "role": "I built and developed the full-stack project around a React/TypeScript frontend, FastAPI backend and Supabase data layer. My work spans the specialized agent workflows and the centralized AI orchestration design that manages provider routing, structured responses, retries, context and failover.",
       "stack": [
         "React 19",
         "TypeScript",
@@ -504,7 +504,7 @@
       "y": 70,
       "scale": 1.4,
       "summary": "A last-mile delivery management platform that connects shipment creation, zone-based pricing, agent assignment, delivery tracking, failed-attempt recovery and notifications.",
-      "role": "I built the application around server-owned delivery rules and a clear customer, agent and admin workflow. The repository documents the API, data model, state transitions, deployment and tests.",
+      "role": "I developed the end-to-end delivery platform, including the customer, agent and admin workflows, server-side pricing and zone resolution, assignment, delivery-state tracking, failed-attempt recovery and notifications.",
       "stack": [
         "React 19",
         "TypeScript",
