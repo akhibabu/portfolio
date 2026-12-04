@@ -21,3 +21,7 @@ Run `npm run build` to type-check and create a production build.
 - GitHub and LinkedIn open their profile pages. The LeetCode pool remains visibly unlinked until the correct personal profile URL is supplied.
 
 The water-drop sound is synthesized in the browser only after a user clicks a working profile link. It does not autoplay.
+
+## Landmark detail locations
+
+The homepage keeps the continuous atlas map. Opening a landmark switches to a separate treasure-map / secret-lair background drawn as its own SVG layer; it does not render the homepage map. The detail background deepens through eight parchment tones according to the landmark number. The number is also shown as a stamped marker beside the project title. The article panels adapt their text contrast as the background darkens.
