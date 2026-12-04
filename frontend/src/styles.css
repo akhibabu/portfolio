@@ -1328,7 +1328,7 @@ footer small {
 }
 @keyframes lair-map-zoom {
   from { opacity: .12; transform: scale(1.11); }
-  to { opacity: .34; transform: scale(1.025); }
+  to { transform: scale(1.025); }
 }
 @keyframes lair-journal-arrive {
   from { opacity: 0; transform: translateY(20px) scale(.992); }
