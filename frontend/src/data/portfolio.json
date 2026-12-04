@@ -1,0 +1,769 @@
+{
+  "socialLinks": {
+    "github": {
+      "label": "GitHub",
+      "url": "https://github.com/akhibabu",
+      "note": "Repositories and source history"
+    },
+    "linkedin": {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/akhil-sunkishala-83521628b/",
+      "note": "Professional profile"
+    },
+    "leetcode": {
+      "label": "LeetCode",
+      "url": null,
+      "note": "Profile URL not found in the supplied resume or public repository records yet"
+    }
+  },
+  "locations": [
+    {
+      "id": "engineering-begins",
+      "number": "01",
+      "title": "The Beginning",
+      "category": "Education · First milestone",
+      "year": "July 2023",
+      "x": 82,
+      "y": 22,
+      "scale": 1,
+      "summary": "In July 2023, I began my Bachelor of Technology in Computer Science and Engineering at VIT Chennai. This is where the journey on this map begins.",
+      "role": "The first commitment was to learn how computers work, how software is designed, and how to turn ideas into systems that can be tested and used.",
+      "stack": [
+        "B.Tech. Computer Science and Engineering",
+        "Vellore Institute of Technology, Chennai",
+        "July 2023 – July 2027"
+      ],
+      "sections": [
+        {
+          "heading": "The starting point",
+          "paragraphs": [
+            "I started my engineering degree at Vellore Institute of Technology, Chennai, in July 2023. I chose Computer Science and Engineering because I wanted to understand both the foundations behind computing and the practical process of building software.",
+            "This milestone is deliberately different from the projects that follow. It marks the beginning of the learning path rather than a finished product."
+          ],
+          "bullets": [
+            "Started B.Tech. Computer Science and Engineering in July 2023.",
+            "The degree is scheduled to run through July 2027."
+          ]
+        },
+        {
+          "heading": "What this opened up",
+          "paragraphs": [
+            "The early part of the journey moved from programming fundamentals into working with operating systems, data structures, databases, networking, Linux environments and software engineering practices.",
+            "The later landmarks show how those foundations became hands-on work: first with low-level image manipulation, then full-stack applications, security, cloud automation and AI systems."
+          ],
+          "bullets": [
+            "Programming and problem solving.",
+            "Computer systems, operating systems and networks.",
+            "Building, testing and documenting applications."
+          ]
+        }
+      ],
+      "challenges": [
+        "Moving from writing isolated programs to thinking about complete systems.",
+        "Learning to debug by understanding how data moves through a program, rather than treating errors as mysterious output."
+      ],
+      "lessons": [
+        "A project is not just its final screen or output. It is the sequence of decisions, tests and corrections that make it work."
+      ],
+      "proof": [
+        {
+          "label": "VIT Chennai",
+          "url": "https://vit.ac.in/",
+          "kind": "institution",
+          "note": "Institution website; personal enrolment evidence is not published here."
+        }
+      ],
+      "proofNote": "This is an education milestone, so it does not have a source-code repository."
+    },
+    {
+      "id": "grayscale-c",
+      "number": "02",
+      "title": "Image Conversion to Grayscale",
+      "category": "C programming · Ubuntu",
+      "year": "Year to confirm",
+      "x": 15,
+      "y": 30,
+      "scale": 1.05,
+      "summary": "An early C programming exercise on Ubuntu that introduced me to image data and pixel-level transformation through grayscale conversion.",
+      "role": "I worked on the image conversion in C in an Ubuntu environment. The grayscale operation is confirmed; the additional operations mentioned in passing and the original source repository still need to be matched to the right project.",
+      "stack": [
+        "C",
+        "Ubuntu / Linux",
+        "Image processing"
+      ],
+      "sections": [
+        {
+          "heading": "Getting closer to the data",
+          "paragraphs": [
+            "This was one of my early steps beyond console-based programming. Instead of processing only text or numbers, I worked with image data and the idea that an image is represented by values arranged across pixels.",
+            "The confirmed operation was converting an image to grayscale using C on Ubuntu. That made the program deal with the relationship between colour information and a single intensity representation."
+          ],
+          "bullets": [
+            "Language: C.",
+            "Development environment: Ubuntu / Linux.",
+            "Confirmed operation: image-to-grayscale conversion."
+          ]
+        },
+        {
+          "heading": "What I was learning",
+          "paragraphs": [
+            "The important shift was learning to reason about the representation underneath an image: reading and changing pixel information, preserving the image structure, and producing an output that could be inspected visually.",
+            "I have not yet matched this exercise to a specific public repository in the connected GitHub account. I am therefore not attaching a guessed repository or claiming additional filters until the source is identified."
+          ],
+          "bullets": [
+            "Pixel-level data handling.",
+            "Colour-to-intensity transformation.",
+            "Working and compiling in a Linux environment."
+          ]
+        }
+      ],
+      "challenges": [
+        "Understanding how image information is represented in memory and how a transformation changes the pixel values.",
+        "The exact input format, conversion formula, and any additional operations need to be confirmed against the original source."
+      ],
+      "lessons": [
+        "A visual result can hide a lot of low-level data handling. Understanding the representation makes later image-processing work much easier."
+      ],
+      "proof": [
+        {
+          "label": "Browse my GitHub repositories",
+          "url": "https://github.com/akhibabu?tab=repositories",
+          "kind": "profile",
+          "note": "A dedicated grayscale-conversion repository has not been identified yet."
+        }
+      ],
+      "proofNote": "The C/Ubuntu project is included from your description, but I could not confidently identify its public repository. The repo link and any extra operations remain to be attached."
+    },
+    {
+      "id": "showspot",
+      "number": "03",
+      "title": "ShowSpot",
+      "category": "Full-stack development · Event booking",
+      "year": "2026 · report evidence",
+      "x": 85,
+      "y": 38,
+      "scale": 1.15,
+      "summary": "A focused entertainment-ticket booking platform for movies, concerts and stand-up comedy, built around event discovery, seat selection and booking validation.",
+      "role": "I developed the full-stack ShowSpot booking platform and documented its design and testing. My recorded work covers the event discovery and booking journey, interactive seat selection, booking summary, frontend validation, backend duplicate-booking rejection, and the diagrams used to explain the system.",
+      "stack": [
+        "HTML5",
+        "CSS3",
+        "Vanilla JavaScript",
+        "Node.js 18+",
+        "Express.js",
+        "Git / GitHub",
+        "Figma",
+        "Draw.io / StarUML"
+      ],
+      "sections": [
+        {
+          "heading": "The idea",
+          "paragraphs": [
+            "ShowSpot is an online booking platform focused on three kinds of entertainment: movies, concerts and stand-up comedy. The aim was to make those experiences easier to discover and book without adding unrelated event categories to the journey.",
+            "The platform was designed around a simple path: browse events, find a show, choose seats, review the booking and complete the booking flow."
+          ],
+          "bullets": [
+            "Browse and filter events by city, date and category.",
+            "View event details and choose seats from an interactive seat map.",
+            "Review the selected event, seat identifiers and ticket amount before confirmation.",
+            "Support user, event-organizer and admin workflows."
+          ]
+        },
+        {
+          "heading": "How the booking flow works",
+          "paragraphs": [
+            "The event listing presents the available shows. After a user chooses an event, the seat-selection screen distinguishes available seats from seats that have already been booked. A booking summary then gives the user a chance to review the event, seats and total before submitting.",
+            "The testing record documents an important boundary between the frontend and backend: the frontend blocks a submission when no seat has been selected, while the backend rejects an attempt to book a seat that is already taken. That second check matters because client-side validation alone cannot protect booking data."
+          ],
+          "bullets": [
+            "Frontend validation prevents an empty seat-selection submission.",
+            "Backend validation rejects duplicate seat-booking attempts.",
+            "The booking lifecycle is documented from idle and seat selection through booking-in-progress to confirmed or error states."
+          ]
+        },
+        {
+          "heading": "Design and engineering work",
+          "paragraphs": [
+            "The project was documented with a Data Flow Diagram, Entity Relationship Diagram, Use Case Diagram, Activity Diagram, Sequence Diagram and Booking Statechart. These artefacts describe how users, organisers and administrators interact with the platform, how booking data is related, and how a booking moves through its states.",
+            "The functional testing record identifies the implemented frontend as HTML, CSS and vanilla JavaScript, with a Node.js and Express backend running in a local development environment. The repository README also contains a proposed stack section, so this page uses the implementation stack described in the testing record."
+          ],
+          "bullets": [
+            "Frontend: HTML5, CSS3 and vanilla JavaScript.",
+            "Backend: Node.js and Express.",
+            "Testing: manual functional, integration, regression and mutation testing.",
+            "Development environment recorded in the review: localhost."
+          ]
+        },
+        {
+          "heading": "What I learned",
+          "paragraphs": [
+            "The most useful lesson was that a booking feature is not complete just because the interface lets someone click a seat. The system needs validation at more than one layer, clear state transitions, and a response that tells the user why an operation was rejected.",
+            "A live payment gateway, user authentication/profile management and real-time seat locking under concurrent load were listed as future extensions in the project review. They are not represented here as completed features."
+          ],
+          "bullets": [
+            "Validate important business rules on the backend.",
+            "Make booking state transitions explicit.",
+            "Separate completed functionality from future production enhancements."
+          ]
+        }
+      ],
+      "challenges": [
+        "Preventing duplicate seat bookings through backend validation.",
+        "Rejecting a booking attempt when no seat has been selected.",
+        "Keeping the booking lifecycle understandable across the UI and backend.",
+        "Distinguishing implemented functionality from proposed extensions such as live payment and real-time seat locking."
+      ],
+      "lessons": [
+        "Client-side checks improve usability, but the backend must enforce booking rules.",
+        "State diagrams and test cases are useful because they expose missing transitions before a system grows."
+      ],
+      "proof": [
+        {
+          "label": "ShowSpot GitHub repository",
+          "url": "https://github.com/akhibabu/ShowSpot",
+          "kind": "repository",
+          "note": "Source repository for the platform."
+        }
+      ],
+      "proofNote": "The ShowSpot software-engineering and testing review documents the diagrams and test evidence. Those reports are not currently published as public portfolio assets."
+    },
+    {
+      "id": "image-cryptography",
+      "number": "04",
+      "title": "12-Bit Image Cryptography",
+      "category": "Cryptography · Chaotic systems",
+      "year": "2026",
+      "x": 15,
+      "y": 46,
+      "scale": 1.2,
+      "summary": "A group research-and-implementation project exploring chaotic image encryption for 12-bit medical imagery using hybrid chaotic maps and an optimised dynamic 12×12 S-Box.",
+      "role": "I contributed as one of the three listed team members. The team presentation documents work on the optimized dynamic 12×12 S-Box, chaotic parameter initialization, permutation and substitution, diffusion, cipher-pixel chaining, and statistical security evaluation. The source material does not assign each module to an individual, so this page distinguishes team contributions from a personal module split.",
+      "stack": [
+        "Python",
+        "NumPy",
+        "Pillow",
+        "Matplotlib",
+        "Logistic chaotic map",
+        "Dynamic 12×12 S-Box"
+      ],
+      "sections": [
+        {
+          "heading": "Why image encryption needed a different approach",
+          "paragraphs": [
+            "Images contain large amounts of data and strong relationships between neighbouring pixels. The project focused on 12-bit grayscale medical images, where each pixel can represent 4096 intensity levels. A method designed only around 8-bit pixels can discard information that matters in higher-bit-depth imagery.",
+            "The research direction combined chaotic sequences with a key-dependent dynamic S-Box. The goal was to improve confusion, diffusion and key sensitivity while keeping the algorithm lightweight enough to evaluate."
+          ],
+          "bullets": [
+            "Target representation: 12-bit grayscale imagery.",
+            "Problem focus: pixel correlation, predictable substitution and weak diffusion.",
+            "Team members listed in the presentation: 23BCE1948, 23BCE1942 and 23BCE1859."
+          ]
+        },
+        {
+          "heading": "The encryption pipeline",
+          "paragraphs": [
+            "The documented method converts an input image into a 12-bit pixel representation, initializes a chaotic sequence using a secret key, and generates a dynamic 12×12 S-Box from chaotic values. Pixel positions are permuted, pixel values are substituted, and a diffusion stage applies XOR-based operations.",
+            "The presentation describes a chaining idea in which each encrypted pixel depends on the previous cipher pixel. A chaotic mask is also generated for pixel-level masking. Decryption reverses the stages using the correct key."
+          ],
+          "bullets": [
+            "Pre-process the input as 12-bit pixels.",
+            "Generate chaotic sequences and a key-dependent 12×12 S-Box.",
+            "Permute pixel positions, substitute pixel values and apply diffusion/masking.",
+            "Decrypt by reversing the operations with the correct key."
+          ]
+        },
+        {
+          "heading": "Evaluation and reported results",
+          "paragraphs": [
+            "The project evaluated entropy, histogram distribution, horizontal/vertical/diagonal correlation, NPCR, UACI and key sensitivity. The presentation reports entropy around 11.94 on a 12-bit scale, NPCR around 100%, UACI around 33.4%, and key-sensitivity NPCR around 99.97%. It also describes encrypted-image correlations as close to zero.",
+            "These are project-reported results, not an independent security certification. The presentation names standard grayscale images such as Lena, Cameraman and Baboon for testing, while the repository README describes a dataset of one CT and two MRI images. The final public page should keep that dataset distinction visible until the actual experiment set is confirmed."
+          ],
+          "bullets": [
+            "Entropy: approximately 11.94 (reported).",
+            "NPCR: approximately 100% (reported).",
+            "UACI: approximately 33.4% (reported in the presentation).",
+            "Key-sensitivity NPCR: approximately 99.97% (reported).",
+            "Correlation: reported close to zero for encrypted images."
+          ]
+        },
+        {
+          "heading": "What this project taught me",
+          "paragraphs": [
+            "This project connected mathematical ideas with implementation details. A chaotic sequence is only useful if its finite-precision behaviour is handled carefully; a dynamic S-Box needs to remain bijective; and stronger diffusion has to be evaluated without allowing the implementation cost to grow without control.",
+            "Working with 12-bit data also made representation a first-class design decision rather than an assumption hidden inside an image library."
+          ],
+          "bullets": [
+            "Key sensitivity and avalanche behaviour.",
+            "Statistical evaluation of encrypted images.",
+            "The relationship between bit depth, substitution design and diffusion."
+          ]
+        }
+      ],
+      "challenges": [
+        "Keeping 12-bit image values intact across preprocessing and encryption stages.",
+        "Constructing a dynamic S-Box from chaotic values while preserving valid substitution behaviour.",
+        "Improving diffusion and key sensitivity without making the implementation unnecessarily expensive.",
+        "Interpreting statistical metrics carefully and not treating a few test images as proof of universal security."
+      ],
+      "lessons": [
+        "Security claims need measurable evidence and a clearly described test set.",
+        "The team presentation and repository README describe different sample-image sets; the final evidence gallery should identify which images produced each reported metric."
+      ],
+      "proof": [
+        {
+          "label": "12×12 Image Encryption repository",
+          "url": "https://github.com/akhibabu/12x12-image-encryption",
+          "kind": "repository",
+          "note": "Non-empty project repository with algorithm overview and reported metrics."
+        }
+      ],
+      "proofNote": "This was a team project. The presentation lists three contributors; the page describes shared project work and does not yet divide individual contributions by module."
+    },
+    {
+      "id": "aws-autofixer",
+      "number": "05",
+      "title": "AWS AutoFixer",
+      "category": "Cloud engineering · Automation",
+      "year": "Year to confirm",
+      "x": 85,
+      "y": 54,
+      "scale": 1.25,
+      "summary": "A self-healing cloud-infrastructure project focused on detecting common faults and automating recovery workflows across AWS EC2 and S3, with GCP service integration.",
+      "role": "I built the automated fault-detection and remediation workflow described in my resume, focused on AWS EC2 and S3 and integrated with cloud-service APIs for repeatable compute and storage recovery. The resume also lists GCP in the project stack.",
+      "stack": [
+        "Python",
+        "AWS EC2",
+        "AWS S3",
+        "Google Cloud Platform"
+      ],
+      "sections": [
+        {
+          "heading": "The operational problem",
+          "paragraphs": [
+            "Cloud infrastructure can fail in ways that require repeated manual checks and recovery actions. AWS AutoFixer was designed around the idea that common infrastructure faults should be detected systematically and routed into repeatable remediation steps.",
+            "The resume identifies the main AWS resources as EC2 and S3, with GCP also listed in the technology stack. It describes the system as an automated fault-detection and remediation workflow intended to reduce manual recovery effort and improve reliability."
+          ],
+          "bullets": [
+            "Detect infrastructure faults or common misconfigurations.",
+            "Coordinate compute-recovery workflows for EC2.",
+            "Coordinate storage-recovery workflows for S3.",
+            "Use cloud-service APIs for repeatable remediation."
+          ]
+        },
+        {
+          "heading": "What I built",
+          "paragraphs": [
+            "The documented project contribution is the automation layer that connects fault detection with a recovery action. Instead of treating a fault as a notification that someone must manually investigate, the system aims to make recovery steps repeatable through code and cloud APIs.",
+            "The resume does not identify the exact fault catalogue, trigger mechanism, IAM policy design, recovery verification logic or specific GCP services. Those details are intentionally left open rather than filled in with a generic AWS architecture."
+          ],
+          "bullets": [
+            "Automated fault detection and remediation for AWS EC2 and S3.",
+            "Integrated cloud-service APIs for compute and storage recovery.",
+            "Reduced manual recovery steps for common infrastructure issues."
+          ]
+        },
+        {
+          "heading": "Evidence and implementation details to add",
+          "paragraphs": [
+            "The resume supports the project's purpose, platform scope and technology list, but I could not locate a separate public AWS AutoFixer repository in the connected GitHub account. The page therefore does not claim that a public repository or deployment exists.",
+            "The strongest next evidence would be a sanitized architecture diagram, an example fault-to-remediation trace, the relevant source repository, and a before/after recovery demonstration with credentials and resource identifiers removed."
+          ],
+          "bullets": [
+            "Add the exact faults the system detects.",
+            "Add the remediation action for each fault.",
+            "Add the verification step used to confirm recovery.",
+            "Add the repository or screenshots if the source is private."
+          ]
+        }
+      ],
+      "challenges": [
+        "The project description establishes the broad challenge of reducing manual cloud recovery, but it does not name specific incidents or technical failures. Those need to be added from your implementation notes."
+      ],
+      "lessons": [
+        "Reliable automation needs a clear mapping from detected condition to safe remediation and a way to verify that the resource recovered."
+      ],
+      "proof": [
+        {
+          "label": "Browse my GitHub repositories",
+          "url": "https://github.com/akhibabu?tab=repositories",
+          "kind": "profile",
+          "note": "A dedicated AWS AutoFixer repository has not been identified yet."
+        }
+      ],
+      "proofNote": "Current evidence is your resume. I did not find a confidently matching public source repository, so this proof link opens your repository list rather than pretending an unrelated repo is AutoFixer."
+    },
+    {
+      "id": "hospital-ai",
+      "number": "06",
+      "title": "Multi-Agent AI Hospital Management System",
+      "category": "AI systems · Healthcare workflow",
+      "year": "2026",
+      "x": 15,
+      "y": 62,
+      "scale": 1.3,
+      "summary": "A clinical decision-support platform that coordinates specialized healthcare workflows through a FastAPI backend, Supabase data layer and a centralized multi-provider AI orchestration system.",
+      "role": "I built and developed the full-stack project around a React/TypeScript frontend, FastAPI backend and Supabase data layer. My work spans the specialized agent workflows and the centralized AI orchestration design that manages provider routing, structured responses, retries, context and failover.",
+      "stack": [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Python",
+        "FastAPI",
+        "Pydantic",
+        "Supabase",
+        "PostgreSQL",
+        "JWT",
+        "Groq",
+        "Gemini",
+        "OpenRouter",
+        "Hugging Face"
+      ],
+      "sections": [
+        {
+          "heading": "The problem",
+          "paragraphs": [
+            "A hospital workflow touches several connected activities: patient intake, clinical reasoning, evidence gathering, medication checks, medical documentation and operational coordination. Treating these as isolated screens makes it difficult to preserve context and move information safely between steps.",
+            "The project approaches this as a set of specialized agents coordinated through a common backend. It is a clinical decision-support prototype: it is intended to assist hospital staff, not replace clinicians, make autonomous medical decisions or claim diagnostic certainty."
+          ],
+          "bullets": [
+            "Connect patient and clinical information to structured workflows.",
+            "Separate responsibilities into specialized agent pipelines.",
+            "Persist records and agent outputs for review by staff."
+          ]
+        },
+        {
+          "heading": "Architecture and orchestration",
+          "paragraphs": [
+            "The repository uses a React and TypeScript frontend with a FastAPI backend and Supabase for PostgreSQL storage, authentication and related services. The backend separates routes, services, repositories and agent workflows.",
+            "A central AI Orchestrator provides one entry point for LLM-backed work. Agents call the orchestrator rather than talking directly to a vendor. The orchestrator handles prompt management, patient context, structured-response parsing, caching, request queues, interaction logs, model routing and provider failover.",
+            "The default provider chain in the repository guide is Groq, Gemini, OpenRouter and Hugging Face. Provider adapters let the application use one internal interface while health monitoring and failover handle service failures."
+          ],
+          "bullets": [
+            "Frontend: React 19, Vite, TypeScript and Tailwind.",
+            "Backend: FastAPI, Uvicorn and Pydantic.",
+            "Data/authentication: Supabase and PostgreSQL.",
+            "Provider routing: Groq → Gemini → OpenRouter → Hugging Face.",
+            "Orchestration patterns: adapters, failover, circuit-breaker health checks, caching and structured JSON validation."
+          ]
+        },
+        {
+          "heading": "Specialized workflows",
+          "paragraphs": [
+            "The repository's main onboarding guide documents Intake, Diagnosis, Research, Prescription and Medical Report workflows as the core AI-agent set. It also describes additional operational modules such as Emergency, Scheduling, Resource Allocation, Insurance and a Digital Twin in the wider project history.",
+            "The important architectural idea is that a module owns its workflow while the orchestrator owns model interaction. This keeps vendor-specific logic out of individual agents and makes provider changes easier to manage."
+          ],
+          "bullets": [
+            "Intake and structured patient-data capture.",
+            "Diagnosis and supporting research workflows.",
+            "Prescription checks and medical-report generation.",
+            "Broader operational modules are documented in the project history; their validation status varies."
+          ]
+        },
+        {
+          "heading": "Validation, safety and limits",
+          "paragraphs": [
+            "The project records validation evidence and task-level metrics, but those scores must be read with their evidence labels. Some tasks were measured against reference lists, some used proxy or synthetic data, and others remained pending human review or not validatable.",
+            "The research workflow's recorded scores do not prove live medical-literature retrieval where the system does not query a literature database. No tasks in the cited validation study were clinically validated by a clinician. The system should therefore be presented as an engineering prototype and decision-support workflow, not a clinically approved product."
+          ],
+          "bullets": [
+            "Structured outputs are validated against schemas.",
+            "Provider failure and API errors are handled centrally.",
+            "The repository documents smoke tests and clinical-safety rules.",
+            "Clinical validation and clinician review are not claimed."
+          ]
+        }
+      ],
+      "challenges": [
+        "Keeping agent modules independent while sharing patient context and workflow state.",
+        "Handling provider outages, quotas, malformed model output and model-specific response differences.",
+        "Controlling context size and request concurrency through compression and queues.",
+        "Reporting evaluation accurately when datasets are proxy, synthetic, pending review or not clinically validated."
+      ],
+      "lessons": [
+        "An agent count is not a quality metric. Clear workflow boundaries, validated outputs, failure handling and honest evaluation matter more.",
+        "In healthcare software, human review and explicit safety boundaries are part of the architecture, not an afterthought."
+      ],
+      "proof": [
+        {
+          "label": "Multi-Agent Hospital GitHub repository",
+          "url": "https://github.com/akhibabu/MultiAgent-AI-Hospital-Mangement-System",
+          "kind": "repository",
+          "note": "Main source repository and team setup guide."
+        }
+      ],
+      "proofNote": "The repository README and project validation material document the architecture and limitations. The page deliberately does not describe the prototype as clinically validated."
+    },
+    {
+      "id": "lastmile",
+      "number": "07",
+      "title": "LastMile",
+      "category": "Full-stack platform · Logistics",
+      "year": "2026",
+      "x": 85,
+      "y": 70,
+      "scale": 1.4,
+      "summary": "A last-mile delivery management platform that connects shipment creation, zone-based pricing, agent assignment, delivery tracking, failed-attempt recovery and notifications.",
+      "role": "I developed the end-to-end delivery platform, including the customer, agent and admin workflows, server-side pricing and zone resolution, assignment, delivery-state tracking, failed-attempt recovery and notifications.",
+      "stack": [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS 4",
+        "Node.js",
+        "Express 5",
+        "PostgreSQL 16",
+        "Prisma 6",
+        "JWT",
+        "Resend",
+        "Leaflet",
+        "Vitest"
+      ],
+      "sections": [
+        {
+          "heading": "The delivery problem",
+          "paragraphs": [
+            "Last-mile delivery is not only about showing a package on a map. A dispatcher needs to know which delivery zone an order belongs to, what the rate should be, which agent can take it, what state the order is in, and how to recover when a delivery attempt fails.",
+            "LastMile models those rules in the backend. Customers or admins create a shipment using pickup and drop locations. The API resolves Hyderabad zones from pincodes, chooses a rate card and returns a price preview before an order is confirmed."
+          ],
+          "bullets": [
+            "Create B2B or B2C shipments with prepaid or COD payment types.",
+            "Resolve zones from six-digit pincodes and stored area mappings.",
+            "Calculate pricing from configured rate cards rather than browser-side guesses."
+          ]
+        },
+        {
+          "heading": "From order to delivery",
+          "paragraphs": [
+            "After the customer confirms an order, an administrator can assign an agent manually or use automatic assignment. Agents manage their availability, share location and update the delivery through a controlled status machine. The customer sees the order timeline and can reschedule after a failed attempt.",
+            "The backend stores status history as append-only events and records delivery attempts. This preserves what happened instead of rewriting a failed delivery into a successful one."
+          ],
+          "bullets": [
+            "Customer: create shipments, preview prices, track orders and reschedule failed deliveries.",
+            "Agent: view assigned orders, manage availability, share location and update status.",
+            "Admin: manage zones, pincodes, rate cards, agents and orders; assign agents manually or automatically.",
+            "Notifications: email updates are sent through Resend when configured."
+          ]
+        },
+        {
+          "heading": "Architecture and engineering decisions",
+          "paragraphs": [
+            "The frontend is a React 19 and TypeScript application. The backend is an Express 5 API written in TypeScript, with Prisma managing PostgreSQL data. Authentication uses a JWT stored in an HTTP-only cookie, while role checks happen in the API rather than trusting a role supplied by the interface.",
+            "The repository separates pricing, assignment, tracking, zone resolution, notifications and authentication into services. The pricing logic is shared between price preview and order creation, so the displayed quote and confirmed order use the same server-side rules."
+          ],
+          "bullets": [
+            "PricingService resolves zones and rate cards.",
+            "AssignmentService selects eligible agents and can use recent location data.",
+            "TrackingService enforces status transitions and preserves delivery attempts.",
+            "NotificationService records delivery status for email messages.",
+            "Prisma and PostgreSQL store the domain data."
+          ]
+        },
+        {
+          "heading": "What I learned",
+          "paragraphs": [
+            "The main design lesson was to keep business rules on the server. The browser can show a quote, but it should not decide what an order costs. The same principle applies to role access, order transitions and agent assignment.",
+            "The repository also documents explicit limitations: it does not claim SMS or push notifications, WebSocket-based live location, or client-side pricing. Those boundaries make the current implementation easier to explain and test."
+          ],
+          "bullets": [
+            "Keep pricing and zone resolution on the API.",
+            "Represent failures as states and delivery attempts.",
+            "Make role checks and state transitions server-enforced.",
+            "Document features that are not implemented."
+          ]
+        }
+      ],
+      "challenges": [
+        "Resolving pickup/drop zones consistently from pincode mappings.",
+        "Keeping previewed and confirmed prices consistent.",
+        "Preventing invalid delivery-state transitions while preserving delivery history.",
+        "Assigning only eligible agents and treating stale location data carefully.",
+        "Making failed deliveries recoverable without erasing the original attempt."
+      ],
+      "lessons": [
+        "Operational systems need explicit recovery paths, not just a successful happy path.",
+        "A clear service boundary makes business rules easier to test and maintain."
+      ],
+      "proof": [
+        {
+          "label": "LastMile GitHub repository",
+          "url": "https://github.com/akhibabu/LastMile",
+          "kind": "repository",
+          "note": "Source, API documentation and setup guide."
+        },
+        {
+          "label": "Live frontend",
+          "url": "https://last-mile-frontend.vercel.app",
+          "kind": "demo",
+          "note": "Deployed customer and operations interface."
+        },
+        {
+          "label": "API documentation",
+          "url": "https://lastmile-api-4xox.onrender.com/api/docs",
+          "kind": "api",
+          "note": "Interactive API docs; the free service may need to wake after inactivity."
+        }
+      ],
+      "proofNote": "The repository README contains the architecture, workflows, deployment configuration and known limitations."
+    },
+    {
+      "id": "aion-internship",
+      "number": "08",
+      "title": "LLM Optimisation Framework",
+      "category": "AI Engineering Internship",
+      "year": "18 May – 12 July 2026",
+      "x": 15,
+      "y": 80,
+      "scale": 1.55,
+      "summary": "An eight-week AI Engineering internship focused on turning LLM optimization experiments into a repeatable pipeline: define a plan, execute transformations, benchmark serving, evaluate task quality, select a candidate and preserve the evidence.",
+      "role": "I developed and refined the common pipeline flow, connected optimization artifacts to serving and quality evaluation, implemented selection and artifact-reporting concepts, and moved execution into Airflow and Kubernetes on a remote GPU cluster.",
+      "stack": [
+        "Python",
+        "YAML",
+        "DAG orchestration",
+        "Quantization",
+        "Pruning / compression",
+        "Speculative decoding",
+        "vLLM",
+        "lm-eval",
+        "Airflow",
+        "Kubernetes",
+        "Docker",
+        "GPU infrastructure"
+      ],
+      "sections": [
+        {
+          "heading": "The internship and the problem",
+          "paragraphs": [
+            "I completed an eight-week AI Engineering internship from 18 May 2026 to 12 July 2026 on the LLM Optimisation Framework at AION Technologies Inc. The signed completion material identifies work on quantisation, compression, pruning, researching open-source tools and collaborating with senior engineers on a scalable framework.",
+            "The engineering goal was not to train a new base model. It was to automate the process of finding a serving configuration that balances GPU memory, throughput, latency, runtime compatibility and task quality."
+          ],
+          "bullets": [
+            "Role: AI Engineering.",
+            "Project: LLM Optimisation Framework.",
+            "Certified period: 18 May 2026 – 12 July 2026 (eight weeks).",
+            "Employer name in the internship presentation/certificate: AION Technologies Inc. The resume uses the wording Aion-XYZ (Aion Intelligence); confirm the public-facing employer label before launch."
+          ]
+        },
+        {
+          "heading": "Making experiments declarative",
+          "paragraphs": [
+            "The pipeline starts with a YAML plan describing the baseline model, optimization jobs, parameters, artifact references, evaluation tasks and selection objective. The plan is validated before expensive GPU work begins.",
+            "The planner resolves artifact references to the jobs that produce them, builds a directed acyclic graph and determines a topological execution order. The intended entry point is a single command: `python -m pipeline.cli --execute plan.yaml`."
+          ],
+          "bullets": [
+            "Load and validate the YAML plan.",
+            "Resolve artifact references and dependencies.",
+            "Build the DAG and topologically order the jobs.",
+            "Invoke wrappers through a common pipeline contract."
+          ]
+        },
+        {
+          "heading": "Optimization stages and artifacts",
+          "paragraphs": [
+            "The execution layer uses wrappers for quantization, pruning/compression exploration and speculative decoding. Each wrapper translates the common job contract into the tool-specific command, records its configuration, and returns an artifact that later stages can consume.",
+            "The benchmark stage launches a vLLM API server, waits for its health endpoint, runs the serving benchmark, parses the result JSON and shuts the process down. The quality stage uses task-based evaluation through lm-eval. In the recorded workflow, the serving process was stopped before Hugging Face evaluation to avoid GPU contention and instability during log-likelihood tasks.",
+            "The evidence layer keeps model/configuration artifacts separate from benchmark JSON, task metrics and selection output. That lineage is important: a metric should be traceable to the exact candidate and run that produced it."
+          ],
+          "bullets": [
+            "Quantization and compressed model artifacts.",
+            "Pruning/compression configuration and runtime compatibility checks.",
+            "Speculative-decoding configuration and candidate execution.",
+            "vLLM serving benchmark metrics.",
+            "lm-eval task-quality metrics.",
+            "Run-specific artifacts, selection JSON and reports."
+          ]
+        },
+        {
+          "heading": "Selecting a candidate responsibly",
+          "paragraphs": [
+            "The selector supports priority/lexicographic comparison and weighted selection. Under priority selection, the first configured metric dominates and later metrics act as tie-breakers; raw values are not normalized. Weighted selection normalizes metrics before applying configured weights.",
+            "The internship material records a configured order of total token throughput, TriviaQA exact match and SQuAD v2 best F1. The documentation also points out why quality eligibility thresholds and metric direction must be explicit: a throughput-first selector can otherwise prefer a faster candidate even when its task quality is lower."
+          ],
+          "bullets": [
+            "Collect comparable serving and task-quality metrics.",
+            "Check that candidates have the evidence required for selection.",
+            "Apply an explicit selector rather than picking by appearance.",
+            "Persist the selected candidate and the metrics that justified it."
+          ]
+        },
+        {
+          "heading": "Remote execution and engineering problems",
+          "paragraphs": [
+            "The workflow was moved onto an Airflow and Kubernetes GPU environment associated with the Lefdal / AION cluster. Airflow represented the workflow run and its stage state; Kubernetes scheduled the containerized GPU job and exposed pod/job status. The final recorded milestone included Airflow success, Kubernetes Job completion and synchronization of more than 30 artifact files.",
+            "The difficult work was at the boundaries between components. GPU memory pressure could prevent the next model from starting. Some speculative-decoding and compressed-tensors combinations failed during runtime initialization. Hugging Face evaluation could compete with serving for GPU resources. Airflow components could wait on database migrations, and remote Kubernetes execution required the correct secrets, storage, image registry, namespace and environment-specific manifests.",
+            "The presentation also records a Git branch divergence and a benchmark-wrapper conflict that were resolved by fetching remote commits, rebasing local changes and reconciling the wrapper."
+          ],
+          "bullets": [
+            "Inspect pod logs, GPU memory and runtime versions when a model fails to initialize.",
+            "Treat model format, vLLM version, CUDA/runtime flags and speculative configuration as one compatibility unit.",
+            "Stop serving before evaluation when both phases need exclusive GPU access.",
+            "Check migration jobs and metadata database settings, not just database connectivity.",
+            "Wait for remote Job completion and artifact synchronization before reporting the run as finished."
+          ]
+        },
+        {
+          "heading": "Recorded results and what they mean",
+          "paragraphs": [
+            "One captured project snapshot reports 36,859.4 tokens per second, TriviaQA exact match of 0.5965 and SQuAD v2 best F1 of 49.9181. The candidate record identifies Mistral-7B-v0.1, suffix speculative decoding and eight speculative tokens.",
+            "Those values demonstrate that the pipeline captured serving and task-evaluation metrics for one observed run. They do not establish a controlled percentage improvement over a baseline or a general speedup on other hardware. The internship presentation explicitly calls for repeated runs, variance reporting, complete configuration fingerprints and stronger candidate eligibility rules."
+          ],
+          "bullets": [
+            "Observed throughput: 36,859.4 tokens/s in one recorded snapshot.",
+            "TriviaQA exact match: 0.5965.",
+            "SQuAD v2 best F1: 49.9181.",
+            "Candidate shown: Mistral-7B-v0.1 with suffix speculative decoding and 8 speculative tokens.",
+            "These are one run's recorded values, not a universal performance claim."
+          ]
+        },
+        {
+          "heading": "What I took away",
+          "paragraphs": [
+            "The internship changed how I think about model optimization. The work is not complete when a quantized model loads or a benchmark returns a throughput number. A useful decision needs comparable measurements, task-quality checks, compatible runtimes, reproducible configuration and artifacts that explain exactly what ran.",
+            "The final contribution was a repeatable path from individual optimization experiments to an orchestrated workflow that can execute remotely, select a candidate under explicit rules and preserve the evidence behind that choice."
+          ],
+          "bullets": [
+            "Build systems around reproducible experiments.",
+            "Treat throughput, latency, memory and task quality as separate dimensions.",
+            "Preserve failures and missing evidence instead of inventing values.",
+            "Make remote execution and artifact synchronization part of the success condition."
+          ]
+        }
+      ],
+      "challenges": [
+        "GPU memory pressure and scheduling between consecutive candidates.",
+        "Runtime compatibility between vLLM, compressed model formats, CUDA and speculative-decoding configurations.",
+        "Evaluation instability when serving and lm-eval competed for GPU memory.",
+        "Airflow pods waiting on metadata-database migrations.",
+        "Remote Kubernetes secrets, storage, image registry and namespace configuration.",
+        "Git branch divergence and a benchmark-wrapper merge conflict."
+      ],
+      "lessons": [
+        "A benchmark result is only useful when its exact configuration, workload and runtime are known.",
+        "A successful orchestration DAG is not enough: the Kubernetes workload must finish and its artifacts must synchronize.",
+        "A metric vector is not a quality guarantee. Candidate selection needs explicit thresholds and objective ordering."
+      ],
+      "proof": [
+        {
+          "label": "Internship completion certificate",
+          "url": null,
+          "kind": "private",
+          "note": "Private source document; not published to the portfolio."
+        },
+        {
+          "label": "Internship review presentation",
+          "url": null,
+          "kind": "private",
+          "note": "Detailed architecture, implementation, challenges and one observed benchmark snapshot; publish only sanitized excerpts."
+        },
+        {
+          "label": "Public GitHub profile",
+          "url": "https://github.com/akhibabu",
+          "kind": "profile",
+          "note": "The internship code is not linked as a public repository here."
+        }
+      ],
+      "proofNote": "The detailed case study is based on the internship presentation, certificate details and recorded project evidence. Keep employer material sanitized; do not publish source code, credentials, internal URLs or proprietary configurations without permission."
+    }
+  ]
+}

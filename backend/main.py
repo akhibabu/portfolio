@@ -1,54 +1,93 @@
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+import json
+from pathlib import Path
+from typing import Any
 
-app = FastAPI(title="Portfolio Atlas API", version="0.1.0")
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+
+app = FastAPI(title="Portfolio Atlas API", version="0.2.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:5174",
+        "http://127.0.0.1:5174",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+# Keep portfolio content in one source of truth. The frontend imports this
+# JSON at build time; the API reads the same file when the app is run from
+# the repository root.
+PORTFOLIO_DATA = (
+    Path(__file__).resolve().parent.parent
+    / "frontend"
+    / "src"
+    / "data"
+    / "portfolio.json"
+)
 
-class Milestone(BaseModel):
-    id: str
-    number: str
-    title: str
-    category: str
-    description: str
-    year: str
-    x: int
-    y: int
-    scale: float
 
+def load_portfolio() -> dict[str, Any]:
+    if not PORTFOLIO_DATA.is_file():
+        raise HTTPException(
+            status_code=500,
+            detail="Portfolio data file was not found. Run the API from the repository checkout.",
+        )
 
-MILESTONES = [
-    Milestone(id="beginning", number="01", title="The Beginning", category="First steps",
-              description="The first experiments, the first lines of code, and the curiosity that started the journey.",
-              year="2023", x=24, y=17, scale=1.0),
-    Milestone(id="lastmile", number="02", title="LastMile", category="Software project",
-              description="A milestone in building practical software and thinking through real user journeys.",
-              year="2024", x=72, y=34, scale=1.2),
-    Milestone(id="hospital", number="03", title="AI Hospital System", category="Multi-agent AI",
-              description="A multi-agent healthcare workflow built around intake, diagnosis, emergency support and coordination.",
-              year="2025", x=29, y=54, scale=1.45),
-    Milestone(id="optimization", number="04", title="LLM Optimization Pipeline", category="AI engineering",
-              description="A pipeline for quantization, pruning, speculative decoding and repeatable model benchmarking.",
-              year="2026", x=74, y=73, scale=1.8),
-    Milestone(id="unknown", number="05", title="Uncharted Territory", category="Still exploring",
-              description="The next landmark has not been drawn yet. New work will extend the map as the journey continues.",
-              year="Future", x=43, y=91, scale=2.1),
-]
+    try:
+        with PORTFOLIO_DATA.open("r", encoding="utf-8") as data_file:
+            payload = json.load(data_file)
+    except json.JSONDecodeError as exc:
+        raise HTTPException(status_code=500, detail="Portfolio data contains invalid JSON.") from exc
+
+    if not isinstance(payload, dict) or not isinstance(payload.get("locations"), list):
+        raise HTTPException(status_code=500, detail="Portfolio data has an invalid structure.")
+
+    return payload
 
 
 @app.get("/api/health")
-def health():
+def health() -> dict[str, str]:
     return {"status": "ok", "service": "portfolio-atlas-api"}
 
 
-@app.get("/api/milestones", response_model=list[Milestone])
-def get_milestones():
-    return MILESTONES
+@app.get("/api/portfolio")
+def get_portfolio() -> dict[str, Any]:
+    return load_portfolio()
+
+
+@app.get("/api/locations")
+def get_locations() -> list[dict[str, Any]]:
+    return load_portfolio()["locations"]
+
+
+@app.get("/api/locations/{location_id}")
+def get_location(location_id: str) -> dict[str, Any]:
+    for location in load_portfolio()["locations"]:
+        if location.get("id") == location_id:
+            return location
+    raise HTTPException(status_code=404, detail="Portfolio location not found.")
+
+
+@app.get("/api/milestones")
+def get_milestones() -> list[dict[str, Any]]:
+    # Compatibility endpoint for the first prototype.
+    return [
+        {
+            "id": item["id"],
+            "number": item["number"],
+            "title": item["title"],
+            "category": item["category"],
+            "description": item["summary"],
+            "year": item["year"],
+            "x": item["x"],
+            "y": item["y"],
+            "scale": item["scale"],
+        }
+        for item in load_portfolio()["locations"]
+    ]
