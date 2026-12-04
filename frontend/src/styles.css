@@ -1,7 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+@font-face {
+  font-family: "OpenMono";
+  src: url("/fonts/openmono/OpenMono-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenMono";
+  src: url("/fonts/openmono/OpenMono-SemiBold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenMono";
+  src: url("/fonts/openmono/OpenMono-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
 
 :root {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'OpenMono', ui-monospace, monospace;
   color: #302e27;
   background: #e8d8b6;
   font-synthesis: none;
@@ -12,8 +32,8 @@
   --paper: #e8d8b6;
   --paper-light: #f2e7cf;
   --line: rgba(113, 91, 57, .28);
-  --serif: 'Playfair Display', Georgia, serif;
-  --sans: 'DM Sans', Arial, sans-serif;
+  --serif: 'OpenMono', ui-monospace, monospace;
+  --sans: 'OpenMono', ui-monospace, monospace;
 }
 
 * { box-sizing: border-box; }
@@ -1338,4 +1358,160 @@ footer small {
   .lair-backdrop,
   .lair-map-art,
   .detail-shell .detail-page { animation: none !important; }
+}
+
+
+/* OpenMono typography: larger reading sizes with depth-aware ink colours. */
+html, body, button, input, textarea, select {
+  font-family: "OpenMono", ui-monospace, monospace;
+  font-feature-settings: "calt" 0;
+}
+
+.detail-shell {
+  color: var(--lair-ink);
+  font-family: "OpenMono", ui-monospace, monospace;
+}
+
+.detail-shell h1,
+.detail-shell h2,
+.detail-shell h3,
+.detail-shell p,
+.detail-shell li,
+.detail-shell a,
+.detail-shell button,
+.detail-shell small,
+.detail-shell span {
+  font-family: "OpenMono", ui-monospace, monospace;
+  font-feature-settings: "calt" 0;
+}
+
+.detail-shell .detail-hero h1 {
+  color: var(--lair-ink);
+  font-size: clamp(38px, 5.1vw, 66px);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: 1.16;
+}
+
+.detail-shell .detail-summary {
+  color: var(--lair-muted);
+  font-size: clamp(16px, 1.55vw, 18px);
+  line-height: 1.95;
+}
+
+.detail-shell .detail-year {
+  color: var(--lair-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+.detail-shell .detail-topline .back-link,
+.detail-shell .detail-coordinate {
+  color: var(--lair-ink);
+  font-size: 11px;
+}
+
+.detail-shell .fact-card > p:not(.eyebrow) {
+  color: var(--lair-ink);
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+.detail-shell .technology-list span {
+  color: var(--lair-ink);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.detail-shell .journal-index {
+  color: var(--lair-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .18em;
+}
+
+.detail-shell .journal-section h2,
+.detail-shell .proof-panel h2,
+.detail-shell .detail-end h2 {
+  color: var(--lair-ink);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.25;
+}
+
+.detail-shell .journal-section > p:not(.journal-index) {
+  color: var(--lair-muted);
+  font-size: 16px;
+  line-height: 2;
+}
+
+.detail-shell .journal-section li {
+  color: var(--lair-muted);
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+.detail-shell .proof-panel .eyebrow,
+.detail-shell .detail-hero .eyebrow,
+.detail-shell .fact-card .eyebrow,
+.detail-shell .detail-end .eyebrow {
+  color: var(--lair-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .16em;
+}
+
+.detail-shell .proof-links strong,
+.detail-shell .proof-unavailable strong {
+  color: var(--lair-ink);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.detail-shell .proof-links small,
+.detail-shell .proof-unavailable small,
+.detail-shell .proof-note {
+  color: var(--lair-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.detail-shell .detail-title-number {
+  font-family: "OpenMono", ui-monospace, monospace;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.detail-shell .lair-depth-mark {
+  color: var(--lair-muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .detail-shell .detail-hero h1 {
+    font-size: clamp(30px, 7.8vw, 42px);
+    line-height: 1.2;
+  }
+  .detail-shell .detail-summary {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+  .detail-shell .journal-section > p:not(.journal-index) {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .detail-shell .journal-section li {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+  .detail-shell .fact-card > p:not(.eyebrow) {
+    font-size: 14px;
+  }
+  .detail-shell .detail-coordinate,
+  .detail-shell .detail-topline .back-link {
+    font-size: 9px;
+  }
 }
