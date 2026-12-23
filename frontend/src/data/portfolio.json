@@ -593,7 +593,7 @@
         },
         {
           "label": "Live frontend",
-          "url": "https://last-mile-frontend.vercel.app",
+          "url": "https://last-mile-frontend.vercel.app/login",
           "kind": "demo",
           "note": "Deployed customer and operations interface."
         },
