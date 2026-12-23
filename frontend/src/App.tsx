@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import portfolio from './data/portfolio.json';
 
 type ProofItem = {
@@ -49,6 +49,30 @@ type PortfolioData = {
 };
 
 const fallbackData = portfolio as PortfolioData;
+
+type Atmosphere = { night: number; warmth: number };
+
+function getAtmosphere(date: Date): Atmosphere {
+  const minutes = date.getHours() * 60 + date.getMinutes();
+  const smoothstep = (value: number) => {
+    const t = Math.max(0, Math.min(1, value));
+    return t * t * (3 - 2 * t);
+  };
+
+  // Dawn fades in between 05:00–07:00; dusk fades out between 17:00–19:00.
+  const daylight = smoothstep((minutes - 300) / 120) * (1 - smoothstep((minutes - 1020) / 120));
+  const distance = (a: number, b: number) => {
+    const difference = Math.abs(a - b);
+    return Math.min(difference, 1440 - difference);
+  };
+  const sunriseGlow = Math.exp(-0.5 * Math.pow(distance(minutes, 390) / 105, 2));
+  const sunsetGlow = Math.exp(-0.5 * Math.pow(distance(minutes, 1110) / 105, 2));
+
+  return {
+    night: Math.round((1 - daylight) * 100),
+    warmth: Math.round(Math.max(sunriseGlow, sunsetGlow) * 72),
+  };
+}
 
 function playWaterDrop() {
   try {
@@ -462,9 +486,9 @@ function playCastleSound() {
   }
 }
 
-function MediumCastle({ onBack }: { onBack: () => void }) {
+function MediumCastle({ onBack, atmosphereStyle }: { onBack: () => void; atmosphereStyle: CSSProperties }) {
   return (
-    <main className="medium-castle-page">
+    <main className="medium-castle-page" style={atmosphereStyle}>
       <div className="castle-hall-art" aria-hidden="true">
         <div className="hall-arch hall-arch-left" />
         <div className="hall-arch hall-arch-right" />
@@ -509,6 +533,25 @@ export default function App() {
   const [activeId, setActiveId] = useState(fallbackData.locations[0]?.id ?? '');
   const [activeLocationId, setActiveLocationId] = useState<string | null>(() => readLocationFromHash(fallbackData.locations));
   const [showMediumCastle, setShowMediumCastle] = useState(() => window.location.hash === '#/medium');
+  const [atmosphere, setAtmosphere] = useState<Atmosphere>(() => getAtmosphere(new Date()));
+
+  useEffect(() => {
+    const updateAtmosphere = () => setAtmosphere(getAtmosphere(new Date()));
+    const interval = window.setInterval(updateAtmosphere, 60_000);
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') updateAtmosphere();
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, []);
+
+  const atmosphereStyle = {
+    '--night-strength': `${atmosphere.night}%`,
+    '--warmth-strength': `${atmosphere.warmth}%`,
+  } as CSSProperties;
 
   const activeLocation = useMemo(
     () => locations.find((location) => location.id === activeLocationId) ?? null,
@@ -593,11 +636,11 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  if (showMediumCastle) return <MediumCastle onBack={goHome} />;
+  if (showMediumCastle) return <MediumCastle onBack={goHome} atmosphereStyle={atmosphereStyle} />;
 
   if (activeLocation) {
     return (
-      <main className="site-shell detail-shell" data-depth={Number(activeLocation.number) || 1}>
+      <main className="site-shell detail-shell" data-depth={Number(activeLocation.number) || 1} style={atmosphereStyle}>
         <SecretLairBackground depth={Number(activeLocation.number) || 1} />
         <header className="topbar">
           <a className="wordmark" href="#top" onClick={(event) => { event.preventDefault(); goHome(); }}>
@@ -612,7 +655,7 @@ export default function App() {
   }
 
   return (
-    <main className="site-shell">
+    <main className="site-shell" style={atmosphereStyle}>
       <MapArtwork locations={locations} activeId={activeId} onSelect={openLocation} />
       <header className="topbar">
         <a className="wordmark" href="#top">
