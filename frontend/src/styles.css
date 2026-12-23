@@ -1755,3 +1755,25 @@ a, button, [role="link"] {
     transition: none !important;
   }
 }
+
+
+.site-shell:not(.detail-shell) .eyebrow,
+.site-shell:not(.detail-shell) .map-note,
+.site-shell:not(.detail-shell) .map-note strong,
+.site-shell:not(.detail-shell) .water-caption,
+.site-shell:not(.detail-shell) .milestone-number {
+  color: color-mix(in srgb, #d9c69f var(--night-strength, 0%), #78694f);
+  transition: color 2.4s ease;
+}
+
+.site-shell:not(.detail-shell) .eyebrow > span {
+  background: color-mix(in srgb, #d4af70 var(--night-strength, 0%), #987044);
+  transition: background 2.4s ease;
+}
+
+.site-shell:not(.detail-shell) .explore-link,
+.site-shell:not(.detail-shell) .footer-link {
+  color: color-mix(in srgb, #e6d2a9 var(--night-strength, 0%), #604a2e);
+  border-bottom-color: color-mix(in srgb, #d4af70 var(--night-strength, 0%), #987044);
+  transition: color 2.4s ease, border-color 2.4s ease, gap .2s ease;
+}
